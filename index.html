@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HallPrintingService</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/menu.css">
+</head>
+<body class="has-menu">
+<button class="menu-btn" id="menuBtn" aria-label="মেনু"><span></span></button>
+<div class="drawer-shade" id="drawerShade"></div>
+<nav class="drawer" id="drawer"></nav>
+<div class="wrap">
+
+  <div class="hero">
+    <img class="banner-img" style="height:80px; width:auto;" src="assets/images/logo.png" alt="Hall Printing Service">
+    <p>Fast • Reliable • Affordable Printing</p>
+    <div class="sub">Print your documents in just a few clicks.</div>
+  </div>
+
+  <div class="layout">
+  <div class="col-left">
+
+  <div class="order-grid" id="orderGrid">
+
+  <div class="card og-info">
+
+    <label for="custName">Customer Name</label>
+    <input type="text" id="custName" placeholder="আপনার নাম লিখুন">
+
+    <div id="phoneField">
+      <label for="custPhone" style="margin-top:14px;">WhatsApp নম্বর (না দিলেও চলবে)</label>
+      <input type="tel" id="custPhone" autocomplete="tel" placeholder="01XXXXXXXXX">
+    </div>
+
+    <div class="dropzone" id="dropzone">
+      <span class="ic">📄</span>
+      <div class="t1">Click to upload files</div>
+      <div class="t2">PDF &amp; Images (Max 10MB) A4 Size Only</div>
+      <div class="t3">একাধিক ফাইল সাপোর্টেড</div>
+      <input type="file" id="fileInput" accept="application/pdf,image/*" multiple style="display:none">
+    </div>
+
+  </div>
+
+  <div class="og-cover" id="coverBox">
+    <button type="button" class="cover-open" id="coverOpen">＋ কভার পেজ</button>
+    <div class="card cover-card">
+      <div class="cover-title">📘 কভার পেজ</div>
+      <div id="coverList"></div>
+      <button type="button" class="cover-add" id="coverAdd">Add more <b>+</b></button>
+    </div>
+  </div>
+
+  <div id="filesList"></div>
+
+  <div class="card og-pay">
+    <label for="amountPaid">Amount Paid (Amount Paying)</label>
+    <input type="text" id="amountPaid" value="0" placeholder="0" inputmode="decimal" autocomplete="off">
+
+    <div class="checkrow" id="collectLaterRow">
+      <input type="checkbox" id="collectLater">
+      <div>
+        <div class="ctext">প্রিন্ট এখনই সংগ্রহ করবো না</div>
+        <div class="csub">অর্ডার সাবমিট করছি, প্রিন্ট পরে এসে সংগ্রহ করবো।</div>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /order-grid -->
+
+  <div class="total-bar">
+    <span class="tk">Total Estimated Cost</span>
+    <span class="tv" id="rTotal">৳0.00</span>
+  </div>
+
+  <div class="actions-row">
+    <button class="btn-clear" id="clearBtn">🗑 Clear</button>
+    <button class="btn-submit" id="submitBtn" disabled>Submit Order →</button>
+  </div>
+
+  <div class="status-box success order-done" id="orderDone" role="status"></div>
+
+  <div class="submit-hint" id="submitHint">For printing, photocopy or scanning feel free to contact anytime.</div>
+  <div class="status-box" id="statusBox"></div>
+
+
+  </div><!-- /col-left -->
+  </div><!-- /layout -->
+
+  <footer>© 2026 Hall Printing Service. All Rights Reserved.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/database.js"></script>
+<script src="js/session.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/split.js"></script>
+<script src="js/pricing.js"></script>
+<script src="js/files.js"></script>
+<script src="js/cover.js"></script>
+<script src="js/account.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

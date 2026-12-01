@@ -1,0 +1,236 @@
+/* =====================================================
+   কাস্টমার পেজ চালু করা: বাটন, ইনপুট ও অর্ডার সাবমিট
+   ===================================================== */
+
+const dropzone = document.getElementById('dropzone');
+const fileInput = document.getElementById('fileInput');
+const filesList = document.getElementById('filesList');
+const orderGrid = document.getElementById('orderGrid');
+const custNameInput = document.getElementById('custName');
+const custPhoneInput = document.getElementById('custPhone');
+const amountPaidInput = document.getElementById('amountPaid');
+const collectLater = document.getElementById('collectLater');
+const submitBtn = document.getElementById('submitBtn');
+const clearBtn = document.getElementById('clearBtn');
+const statusBox = document.getElementById('statusBox');
+const rTotal = document.getElementById('rTotal');
+
+let filesData = [];      // array of file "entry" objects — one per uploaded file
+let idSeq = 0;
+let currentTotal = 0;
+
+function setStatus(kind, msg){
+  statusBox.className = 'status-box show ' + kind;
+  statusBox.textContent = msg;
+}
+
+dropzone.addEventListener('click', () => fileInput.click());
+dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag'); });
+dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
+dropzone.addEventListener('drop', e => {
+  e.preventDefault(); dropzone.classList.remove('drag');
+  if (e.dataTransfer.files.length){ hideSuccess(); addFiles(e.dataTransfer.files); }
+});
+fileInput.addEventListener('change', e => {
+  if (e.target.files.length){ hideSuccess(); addFiles(e.target.files); }
+  fileInput.value = '';
+});
+
+// ---- Event delegation for per-card controls (remove / copies / range / print type) ----
+filesList.addEventListener('click', e => {
+  const card = e.target.closest('.file-card');
+  if (!card) return;
+  const entry = filesData.find(f => f.id === card.dataset.id);
+  if (!entry) return;
+  const action = e.target.dataset.action;
+  if (action === 'remove'){
+    filesData = filesData.filter(f => f.id !== entry.id);
+    card.remove();
+    recalcAll();
+  } else if (action === 'inc'){
+    entry.copies = (parseInt(entry.copies) || 1) + 1;
+    card.querySelector('.copySet').value = entry.copies;
+    recalcAll();
+  } else if (action === 'dec'){
+    entry.copies = Math.max(1, (parseInt(entry.copies) || 1) - 1);
+    card.querySelector('.copySet').value = entry.copies;
+    recalcAll();
+  }
+});
+
+filesList.addEventListener('input', e => {
+  const card = e.target.closest('.file-card');
+  if (!card) return;
+  const entry = filesData.find(f => f.id === card.dataset.id);
+  if (!entry) return;
+  if (e.target.classList.contains('pageRange')){
+    entry.range = e.target.value;
+    recalcAll();
+  } else if (e.target.classList.contains('copySet')){
+    e.target.value = e.target.value.replace(/[^0-9]/g, '');
+    entry.copies = parseInt(e.target.value) || 1;
+    recalcAll();
+  }
+});
+
+filesList.addEventListener('change', e => {
+  const card = e.target.closest('.file-card');
+  if (!card) return;
+  const entry = filesData.find(f => f.id === card.dataset.id);
+  if (!entry) return;
+  if (e.target.classList.contains('printType')){
+    entry.printType = e.target.value;
+    recalcAll();
+  }
+});
+
+custNameInput.addEventListener('input', () => { hideSuccess(); recalcAll(); });
+
+// লগইন করা থাকলে নাম অ্যাকাউন্ট থেকে আসবে, ফোন নম্বর লাগবে না
+function applySession(){
+  const s = getSession();
+  custNameInput.readOnly = !!s;
+  if (s) custNameInput.value = shortName(s.name, s.phone);
+  document.getElementById('phoneField').classList.toggle('hidden', !!s);
+  recalcAll();
+}
+
+// Sheet-এ নাম বা পাসওয়ার্ড বদলেছে কিনা দেখা
+async function refreshSession(){
+  const s = getSession();
+  if (!s) return;
+  try{
+    const r = await customerApi({action: 'myAccount', token: s.token});
+    if (!getSession() || getSession().token !== s.token) return;
+    if (r.status === 'ok') saveSession(r);
+    else if (r.code === 'BAD_SESSION'){ clearSession(); custNameInput.value = ''; }
+    applySession();
+  }catch(err){ console.error(err); }
+}
+
+// Amount Paid: ডিফল্ট 0, শুধু সংখ্যা (ও একটি দশমিক বিন্দু) লেখা যাবে
+function getAmountPaid(){
+  const v = amountPaidInput.value.trim();
+  return (v === '' || v === '.') ? '0' : v;
+}
+
+amountPaidInput.addEventListener('focus', () => amountPaidInput.select());
+
+amountPaidInput.addEventListener('input', () => {
+  let v = amountPaidInput.value.replace(/[^0-9.]/g, '');
+  const firstDot = v.indexOf('.');
+  if (firstDot !== -1) v = v.slice(0, firstDot + 1) + v.slice(firstDot + 1).replace(/\./g, '');
+  v = v.replace(/^0+(?=\d)/, '');          // 05 → 5
+  amountPaidInput.value = v;
+  updateSubmitState(orderReady(), currentTotal);
+});
+
+amountPaidInput.addEventListener('blur', () => {
+  amountPaidInput.value = getAmountPaid();
+});
+
+function resetForm(){
+  custNameInput.value = '';
+  custPhoneInput.value = '';
+  amountPaidInput.value = '0';
+  collectLater.checked = false;
+  filesData = [];
+  filesList.innerHTML = '';
+  resetCovers();
+  applySession();
+}
+
+clearBtn.addEventListener('click', () => {
+  lastOrder = { body: '', id: '' };
+  resetForm();
+  statusBox.classList.remove('show');
+});
+
+let lastOrder = { body: '', id: '' };
+
+submitBtn.addEventListener('click', async () => {
+  if (submitBtn.disabled) return;
+
+  const session = getSession();
+  const phoneText = session ? '' : custPhoneInput.value.trim();
+  if (phoneText && !normPhone(phoneText)){
+    setStatus('error', 'WhatsApp নম্বর ঠিক নয় (01XXXXXXXXX)। ঠিক করুন বা ঘরটা ফাঁকা রাখুন।');
+    return;
+  }
+
+  let name = custNameInput.value.trim();
+  if (collectLater.checked) name = '[পরে নিবে] ' + name;
+
+  // বাছাই করা পেজ আলাদা করা
+  submitBtn.disabled = true;
+  orderGrid.inert = true;
+  const prepared = [];
+  for (const e of filesData){
+    try{
+      prepared.push(await fileToSend(e));
+    }catch(err){
+      console.error(err);
+      orderGrid.inert = false;
+      submitBtn.disabled = false;
+      setStatus('error', `"${e.file.name}" থেকে পেজ আলাদা করা গেল না। Pages ঘর ফাঁকা রাখলে পুরো ফাইল যাবে।`);
+      return;
+    }
+  }
+  statusBox.classList.remove('show');
+
+  const payload = {
+    name: name,
+    token: session ? session.token : '',
+    phone: normPhone(phoneText),
+    amountPaid: getAmountPaid(),
+    totalBill: currentTotal.toFixed(2),
+    files: filesData.map((e, i) => ({
+      printType: e.printType,
+      copies: e.copies,
+      pagesUsed: e.pageCountUsed,
+      price: (e.price || 0).toFixed(2),
+      fileName: e.file.name,
+      fileMimeType: e.file.type,
+      fileBase64: prepared[i].base64
+    })).concat(coverItems().map(({total, ...cover}) => cover))     // কভার: ড্রাইভের লিংক যায়, আপলোড নেই
+  };
+
+  // একই অর্ডার আবার পাঠালে একই আইডি যাবে, তাই সার্ভারে দুইবার জমা হবে না
+  const body = JSON.stringify(payload);
+  if (body !== lastOrder.body) lastOrder = { body, id: Date.now().toString(36) + Math.random().toString(36).slice(2) };
+  payload.requestId = lastOrder.id;
+
+  startProgress(prepared.reduce((s, f) => s + f.size, 0));
+  const abort = new AbortController();
+  const timeout = setTimeout(() => abort.abort(), SEND_TIMEOUT);
+
+  try {
+    const result = await sendOrder(payload, abort.signal);
+    stopProgress();
+
+    if (result.status === 'ok') {
+      lastOrder = { body: '', id: '' };
+      submitBtn.textContent = 'Submit Order →';
+      resetForm();
+      showSuccess(!!session, result.accountCreated);
+    } else if (result.code === 'BAD_SESSION') {
+      clearSession(); custNameInput.value = '';
+      applySession();
+      submitBtn.textContent = 'Submit Order →';
+      setStatus('error', 'লগইনের মেয়াদ শেষ। আবার লগ ইন করে সাবমিট করুন, অথবা নাম লিখে সাবমিট করুন।');
+    } else {
+      throw new Error(result.message || 'unknown error');
+    }
+  } catch (err) {
+    console.error(err);
+    stopProgress();
+    showFailure();
+    submitBtn.textContent = 'Submit Order →';
+    submitBtn.disabled = false;
+  } finally {
+    clearTimeout(timeout);
+  }
+});
+
+applySession();
+refreshSession();
