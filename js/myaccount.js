@@ -6,7 +6,23 @@ const VIEWS = ['signup', 'login', 'password', 'account'];
 let loadSeq = 0;
 const forgotNames = {};      // ফোন নম্বর → Sheet থেকে আনা নাম (ভুলে যাওয়া পাসওয়ার্ডের জন্য)
 
-function setMsg(el, text, kind){ el.textContent = text || ''; el.className = 'msg' + (kind ? ' ' + kind : ''); }
+// PC-র নতুন লগ ইন পেজে সব লেখা ইংরেজিতে
+const pcMedia = matchMedia('(min-width: 900px)');
+const EN = {
+  'সঠিক ফোন নম্বর দিন (01XXXXXXXXX)': 'Enter a valid phone number (01XXXXXXXXX)',
+  'পাসওয়ার্ড দিন': 'Enter your password',
+  'অপেক্ষা করুন…': 'Please wait…',
+  'আবার লগ ইন করুন': 'Please log in again',
+  'নম্বর বা পাসওয়ার্ড ভুল': 'Wrong phone number or password',
+  'অনেকবার ভুল হয়েছে। ১৫ মিনিট পরে চেষ্টা করুন।': 'Too many wrong attempts. Try again in 15 minutes.',
+  'সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।': 'Connection problem. Please try again.',
+  'এই নম্বরে কোনো অ্যাকাউন্ট নেই': 'No account found with this number',
+  'সার্ভার আপডেট হয়নি': 'Server not updated',
+  'সমস্যা হয়েছে': 'Something went wrong'
+};
+const tr = text => (pcMedia.matches && document.body.classList.contains('pc-login') && EN[text]) || text;
+
+function setMsg(el, text, kind){ el.textContent = tr(text || ''); el.className = 'msg' + (kind ? ' ' + kind : ''); }
 
 // URL-এর # অনুযায়ী অংশ দেখানো; লগইন না থাকলে হিসাব দেখা যাবে না
 function route(){
@@ -18,7 +34,9 @@ function route(){
 
   VIEWS.forEach(v => $(v + 'View').classList.toggle('hidden', v !== view));
   document.querySelector('.wrap').classList.toggle('wide', view === 'account');
+  document.body.classList.toggle('pc-login', view === 'login');     // PC-র নতুন লগ ইন ডিজাইন
   document.querySelectorAll('.msg').forEach(m => setMsg(m, ''));
+  pcNote('');
   document.querySelectorAll('form').forEach(f => f.reset());
   for (const k in forgotNames) delete forgotNames[k];
   if (view === 'account') loadAccount();
@@ -136,19 +154,28 @@ $('liPhone').addEventListener('input', () => {
   if (phone) fetchName(phone);
 });
 
-$('forgotLink').addEventListener('click', e => {
+// PC-তে "First time password" লেখার জায়গায় বার্তা দেখানো হয়
+function pcNote(text){
+  const box = $('pcNote');
+  box.textContent = text || '';
+  $('pcRow').classList.toggle('note', !!text);
+}
+
+function forgotClick(e){
+  const link = e.currentTarget;
   const phone = normPhone($('liPhone').value);
   if (!phone){
     e.preventDefault();
-    loginMsg('আগে উপরের ঘরে আপনার ফোন নম্বর লিখুন (01XXXXXXXXX)', 'err');
+    if (link.id === 'pcForgot') pcNote('First enter your WhatsApp number, then click Forgot Password');
+    else loginMsg('আগে উপরের ঘরে আপনার ফোন নম্বর লিখুন (01XXXXXXXXX)', 'err');
     $('liPhone').focus();
     return;
   }
   const item = fetchName(phone);
   if (item.done){
-    if (item.missing){ e.preventDefault(); return loginMsg(NO_ACCOUNT_TEXT, 'err'); }
-    loginMsg('');
-    $('forgotLink').href = forgotURL(phone, item.name);
+    if (item.missing){ e.preventDefault(); return link.id === 'pcForgot' ? pcNote(EN[NO_ACCOUNT_TEXT]) : loginMsg(NO_ACCOUNT_TEXT, 'err'); }
+    loginMsg(''); pcNote('');
+    link.href = forgotURL(phone, item.name);
     return;
   }
   // নাম এখনো আসেনি: ব্রাউজার যেন আটকে না দেয়, তাই ট্যাব এখনই খুলে রাখা
@@ -157,12 +184,33 @@ $('forgotLink').addEventListener('click', e => {
   const tab = window.open('', '_blank');
   if (tab) tab.opener = null;
   item.promise.then(() => {
-    if (item.missing){ if (tab) tab.close(); return loginMsg(NO_ACCOUNT_TEXT, 'err'); }
-    loginMsg('');
+    if (item.missing){
+      if (tab) tab.close();
+      loginMsg('');
+      return link.id === 'pcForgot' ? pcNote(EN[NO_ACCOUNT_TEXT]) : loginMsg(NO_ACCOUNT_TEXT, 'err');
+    }
+    loginMsg(''); pcNote('');
     const url = forgotURL(phone, item.name);
     if (tab) tab.location.href = url; else location.href = url;
   });
+}
+$('forgotLink').addEventListener('click', forgotClick);
+$('pcForgot').addEventListener('click', forgotClick);
+$('liPhone').addEventListener('input', () => pcNote(''));
+
+// PC-র লগ ইন: পাসওয়ার্ড দেখানো, Help লিংক, PC/ফোন অনুযায়ী লেখা
+$('pcHelp').href = `https://wa.me/${WHATSAPP_NUMBER}`;
+$('eyeBtn').addEventListener('click', () => {
+  const show = $('liPass').type === 'password';
+  $('liPass').type = show ? 'text' : 'password';
+  $('eyeBtn').classList.toggle('on', show);
 });
+function setPlaceholders(){
+  $('liPhone').placeholder = pcMedia.matches ? 'Phone Number' : '01XXXXXXXXX';
+  $('liPass').placeholder = pcMedia.matches ? 'Password' : 'পাসওয়ার্ড';
+}
+pcMedia.addEventListener('change', setPlaceholders);
+setPlaceholders();
 
 $('reloadBtn').addEventListener('click', loadAccount);
 window.addEventListener('hashchange', route);
