@@ -166,7 +166,7 @@ function forgotClick(e){
   const phone = normPhone($('liPhone').value);
   if (!phone){
     e.preventDefault();
-    if (link.id === 'pcForgot') pcNote('First enter your WhatsApp number, then click Forgot Password');
+    if (link.id === 'pcForgot') pcNote('First enter your WhatsApp number, then click');
     else loginMsg('আগে উপরের ঘরে আপনার ফোন নম্বর লিখুন (01XXXXXXXXX)', 'err');
     $('liPhone').focus();
     return;
