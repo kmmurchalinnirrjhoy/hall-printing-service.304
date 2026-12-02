@@ -1,5 +1,5 @@
 /* =====================================================
-   বাম পাশের মেনু (☰)
+   টপ নেভিগেশন বার ও মোবাইল ড্রয়ার মেনু (☰)
    ===================================================== */
 
 (function(){
@@ -8,12 +8,15 @@
   const drawer = $(site ? 'siteDrawer' : 'drawer');
   const shade = $(site ? 'siteDrawerShade' : 'drawerShade');
   const button = $(site ? 'siteMenuBtn' : 'menuBtn');
+  const topNav = $('topNav');
 
   function buildMenu(){
     const s = getSession();
     const path = location.pathname;
-    const here = /account(\.html)?$/.test(path) ? 'account' + location.hash
-               : /admin(\.html)?$/.test(path) ? 'admin' : './';
+    const isAdmin = /admin(\.html)?$/.test(path);
+    const hash = location.hash || (/account(\.html)?$/.test(path) ? (s ? '#account' : '#login') : '');
+    const here = /account(\.html)?$/.test(path) ? 'account' + hash
+               : isAdmin ? 'admin' : './';
     const item = (href, icon, text, id) =>
       `<a href="${href}"${id ? ` id="${id}"` : ''}${href === here ? ' class="active"' : ''}><span>${icon}</span>${text}</a>`;
     const outside = (href, icon, text) =>
@@ -33,6 +36,22 @@
       outside(FACEBOOK_URL, '✉️', 'Facebook মেসেজ') +
       // কাস্টমার লগইন থাকলে অ্যাডমিন অপশন দেখাবে না
       (s ? '' : '<hr>' + item('admin', '⚙️', 'অ্যাডমিন'));
+
+    if (topNav){
+      const tLink = (href, text, cls, id) =>
+        `<a href="${href}"${id ? ` id="${id}"` : ''} class="${cls || ''}${href === here ? ' active' : ''}">${text}</a>`;
+      const tOut = (href, text) =>
+        `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
+
+      topNav.innerHTML =
+        tLink('./', 'Home') +
+        (s
+          ? tLink('account#account', 'আমার হিসাব') +
+            tLink('#', 'লগ আউট', '', 'topLogout')
+          : (!isAdmin ? tLink('account#login', 'My Account') : '')) +
+        tOut(`https://wa.me/${WHATSAPP_NUMBER}`, 'Help') +
+        (s ? '' : '<span class="nav-sep"></span>' + (isAdmin ? tLink('account#login', 'Log In', 'nav-cta') : tLink('admin', 'Admin Login', 'nav-cta')));
+    }
   }
 
   function setMenu(open){
@@ -55,7 +74,17 @@
     setMenu(false);
   });
 
-  // PC-তে মেনু সবসময় দেখা যায়, তাই শুরুতেই বানাতে হবে
+  if (topNav){
+    topNav.addEventListener('click', e => {
+      const a = e.target.closest('#topLogout');
+      if (!a) return;
+      e.preventDefault();
+      clearSession();
+      location.href = './';
+    });
+  }
+
+  // হ্যাশ ও লগইন বদলালে মেনু আপডেট
   window.addEventListener('hashchange', buildMenu);
   window.buildMenu = buildMenu;       // লগইন বদলালে session.js এটা ডাকে
   buildMenu();

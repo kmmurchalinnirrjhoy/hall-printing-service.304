@@ -1,43 +1,111 @@
 /* =====================================================
-   অ্যাকাউন্ট পেজ: সাইন আপ, লগ ইন, হিসাব
+   অ্যাকাউন্ট পেজ: স্প্লিট হিরো সাইন আপ, লগ ইন ও হিসাব
    ===================================================== */
 
-.wrap{max-width:420px; margin:0 auto; padding:0 16px 50px;}
-.wrap.wide{max-width:900px;}
+.wrap{max-width:1020px; margin:0 auto; padding:24px 16px 42px;}
+.wrap.wide{max-width:960px; padding-top:14px;}
 .hidden{display:none !important;}
-h1{font-family:'Baloo 2',sans-serif; font-size:19px; color:var(--accent); text-align:center; margin:0; padding:19px 44px 6px;}
-h2{font-family:'Baloo 2',sans-serif; font-size:20px; margin:0;}
-.card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px; margin-top:20px; box-shadow:var(--card-shadow);}
-label{display:block; font-size:12px; color:var(--text-lo); margin:14px 0 6px; font-weight:600;}
+
+/* ===== স্প্লিট অথ কার্ড (ছবি ১ ও ৪ এর আদলে) ===== */
+.auth-shell{
+  display:grid; grid-template-columns:1fr;
+  background:var(--card); border:1px solid var(--line); border-radius:22px;
+  overflow:hidden; box-shadow:var(--card-shadow);
+}
+.wrap.wide .auth-shell{display:none;}
+
+.auth-hero{padding:28px 24px;}
+.auth-hero .hero-title{font-size:28px;}
+.auth-hero .hero-desc{font-size:13.5px;}
+
+.auth-forms{
+  padding:26px 22px 28px;
+  background:var(--card);
+  display:flex; flex-direction:column; justify-content:center;
+}
+.auth-badge{
+  width:52px; height:52px; margin:0 auto 10px;
+  border-radius:14px; background:var(--field-alt); border:1px solid var(--line);
+  color:var(--accent); display:flex; align-items:center; justify-content:center;
+}
+.auth-sub{
+  text-align:center; font-size:12.5px; color:var(--text-lo); margin:4px 0 18px;
+}
+
+.card-form{width:100%; max-width:360px; margin:0 auto;}
+.card-form h2{
+  font-family:'Baloo 2',sans-serif; font-size:24px; font-weight:800;
+  color:var(--text-hi); text-align:center; margin:0;
+}
+label{display:block; font-size:12px; color:var(--text-lo); margin:12px 0 6px; font-weight:600;}
 input{
-  width:100%; padding:12px 13px; border-radius:11px; background:var(--field); border:1px solid var(--line);
-  color:var(--text-hi); font-family:'Inter',sans-serif; font-size:15px; outline:none;
+  width:100%; padding:12px 14px; border-radius:11px; background:var(--field); border:1px solid var(--line);
+  color:var(--text-hi); font-family:'Inter',sans-serif; font-size:14.5px; outline:none;
+  transition:border-color .15s, box-shadow .15s;
 }
-input:focus{border-color:var(--gold-2);}
-.hint{font-size:12px; color:var(--text-dim); margin-top:10px; line-height:1.6;}
+input:focus{border-color:var(--accent-mid); box-shadow:0 0 0 3px var(--accent-bg);}
+
+.hint{font-size:12px; color:var(--text-dim); margin-top:8px; line-height:1.5;}
 .hint b{color:var(--accent-mid);}
-.btn-main{
-  width:100%; margin-top:16px; padding:13px; border:none; border-radius:12px;
-  background:linear-gradient(135deg,var(--gold-1),var(--gold-3)); color:#241300;
-  font-family:'Baloo 2',sans-serif; font-weight:700; font-size:15px; cursor:pointer;
+
+.auth-row{
+  display:flex; justify-content:flex-end; margin-top:10px;
 }
-.btn-main:disabled{opacity:.5; cursor:wait;}
+.link-inline{
+  font-size:12.5px; font-weight:600; color:var(--link); text-decoration:none;
+}
+.link-inline:hover{text-decoration:underline;}
+
+.btn-main{
+  width:100%; margin-top:16px; padding:13px 16px; border:none; border-radius:11px;
+  background:var(--btn-pri-bg); color:var(--btn-pri-fg);
+  font-family:'Baloo 2',sans-serif; font-weight:700; font-size:15.5px; cursor:pointer;
+  transition:opacity .15s;
+}
+.btn-main:hover:not(:disabled){opacity:.94;}
+.btn-main:disabled{opacity:.55; cursor:wait;}
+
+.auth-or{
+  display:flex; align-items:center; gap:12px; margin:16px 0 12px;
+  font-size:12px; color:var(--text-dim); font-weight:600;
+}
+.auth-or::before, .auth-or::after{content:''; flex:1; height:1px; background:var(--line);}
+
+.btn-outline{
+  display:block; width:100%; padding:11px 14px; border-radius:11px;
+  border:1px solid var(--line); background:var(--btn-sec-bg); color:var(--btn-sec-fg);
+  font-family:'Inter',sans-serif; font-size:13.5px; font-weight:700;
+  text-align:center; text-decoration:none; transition:border-color .15s, background .15s;
+}
+.btn-outline:hover{border-color:var(--accent-mid); background:var(--navy-mid);}
+
 .msg{font-size:12.5px; margin-top:10px; color:var(--text-lo); text-align:center; line-height:1.6;}
 .msg.err{color:var(--danger);}
 .msg.ok{color:var(--ok);}
-.link{display:block; text-align:center; margin-top:12px; font-size:13px; color:var(--link); text-decoration:none;}
+
 .notice{
-  margin-top:14px; padding:11px 13px; border-radius:11px; font-size:12.5px; line-height:1.6;
+  margin-top:8px; padding:11px 13px; border-radius:11px; font-size:12.5px; line-height:1.6;
   background:var(--accent-bg); color:var(--accent-mid); border:1px solid var(--accent-border);
 }
-.notice a{color:var(--accent);}
-.actions{display:flex; gap:10px; margin-top:16px;}
+.notice a{color:var(--accent); font-weight:700;}
+.actions{display:flex; gap:10px; margin-top:14px;}
 .actions button, .actions a{
-  flex:1; padding:12px; border-radius:11px; border:1px solid var(--line); background:var(--field);
-  color:var(--text-lo); font-family:'Inter',sans-serif; font-size:13.5px; font-weight:700;
-  text-align:center; text-decoration:none; cursor:pointer;
+  flex:1; padding:12px; border-radius:11px; border:1px solid var(--line); background:var(--card);
+  color:var(--text-hi); font-family:'Inter',sans-serif; font-size:13.5px; font-weight:700;
+  text-align:center; text-decoration:none; cursor:pointer; box-shadow:var(--soft-shadow);
+}
+.actions button:hover, .actions a:hover{border-color:var(--accent-mid); background:var(--navy-mid);}
+
+@media (min-width: 860px){
+  .wrap{padding:34px 24px 48px;}
+  .auth-shell{grid-template-columns:1.22fr 0.95fr; min-height:500px;}
+  .auth-hero{
+    padding:42px 36px; display:flex; flex-direction:column; justify-content:center;
+  }
+  .auth-hero .hero-title{font-size:36px;}
+  .auth-forms{padding:36px 34px;}
 }
 
 /* ===== হিসাব পেজ স্ক্রিনের মাপে: নাম, বক্স ও শিরোনাম স্থির থাকে ===== */
-.wrap.wide{height:100vh; height:100dvh; min-height:520px; display:flex; flex-direction:column; padding-bottom:14px;}
+.wrap.wide{min-height:calc(100vh - 130px); min-height:calc(100dvh - 130px); display:flex; flex-direction:column; padding-bottom:18px;}
 .wide #accountView, .wide #statement{flex:1; min-height:0; display:flex; flex-direction:column;}

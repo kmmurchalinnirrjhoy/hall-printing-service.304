@@ -25,12 +25,14 @@ async function login(pin){
     if (r.status === 'ok'){
       try{ sessionStorage.setItem('hp_pin', pin); }catch(e){}
       D = r.data;
+      document.body.classList.add('has-sidebar');
       $('loginView').classList.add('hidden');
       $('appView').classList.remove('hidden');
       renderAll();
     } else {
       PIN = '';
       try{ sessionStorage.removeItem('hp_pin'); }catch(e){}
+      document.body.classList.remove('has-sidebar');
       $('loginView').classList.remove('hidden');
       $('appView').classList.add('hidden');
       setLoginMsg(r.message || 'ভুল হয়েছে', true);
@@ -59,6 +61,7 @@ $('logoutBtn').addEventListener('click', () => {
   setLoginMsg('');
   $('appView').classList.add('hidden');
   $('loginView').classList.remove('hidden');
+  document.body.classList.remove('has-sidebar');
 });
 
 window.addEventListener('pageshow', e => { if (e.persisted) blockedByCustomer(); });
