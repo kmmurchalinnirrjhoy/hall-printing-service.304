@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#eef3fa">
+<meta name="theme-color" content="#0b1e3d">
 <title>HallPrintingService</title>
 <script>(function(){try{var t=localStorage.getItem('hp_theme');if(t!=='light'&&t!=='dark')t='light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,45 +37,18 @@
 
 <main class="page-main">
 <div class="wrap">
-
-  <section class="hero-banner hero-visual">
-    <div class="stripe-top" aria-hidden="true"></div>
-    <div class="stripe-bot" aria-hidden="true"></div>
-    <div class="hero-banner-grid">
-      <div class="hero-content">
-        <h1 class="hero-title">High Quality Prints, <span>Always!</span></h1>
-        <p class="hero-desc">Fast • Reliable • Affordable Printing — Print your documents in just a few clicks.</p>
-        <div class="hero-rule"></div>
-      </div>
-      <div class="hero-content hero-pills">
-        <span class="hero-pill">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>
-          Premium Paper
-        </span>
-        <span class="hero-pill">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-          Vivid Color Quality
-        </span>
-        <span class="hero-pill">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          Fast Service
-        </span>
-      </div>
-    </div>
-  </section>
-
   <div class="layout">
   <div class="col-left">
 
   <div class="order-grid" id="orderGrid">
 
-  <div class="card og-info">
+  <div class="card og-info scroll-box">
 
     <label for="custName">Customer Name</label>
     <input type="text" id="custName" placeholder="Enter your name">
 
     <div id="phoneField">
-      <label for="custPhone" style="margin-top:14px;">WhatsApp Number (optional)</label>
+      <label for="custPhone" style="margin-top:10px;">WhatsApp Number (optional)</label>
       <input type="tel" id="custPhone" autocomplete="tel" placeholder="01XXXXXXXXX">
     </div>
 
@@ -93,12 +66,18 @@
     <button type="button" class="cover-open" id="coverOpen">＋ Cover Page</button>
     <div class="card cover-card">
       <div class="cover-title">📘 Cover Page</div>
-      <div id="coverList"></div>
+      <div id="coverList" class="scroll-box"></div>
       <button type="button" class="cover-add" id="coverAdd">Add more <b>+</b></button>
     </div>
   </div>
 
-  <div id="filesList"></div>
+  <div class="card files-box">
+    <div class="files-head">
+      <b>📄 Order List</b>
+      <span>Scroll inside box</span>
+    </div>
+    <div id="filesList" class="scroll-box"></div>
+  </div>
 
   <div class="card og-pay">
     <label for="amountPaid">Amount Paid (Amount Paying)</label>
@@ -115,24 +94,25 @@
 
   </div><!-- /order-grid -->
 
-  <div class="total-bar">
-    <span class="tk">Total Estimated Cost</span>
-    <span class="tv" id="rTotal">৳0.00</span>
+  <div class="checkout-bar">
+    <div class="total-bar">
+      <span class="tk">Total Estimated Cost</span>
+      <span class="tv" id="rTotal">৳0.00</span>
+    </div>
+
+    <div class="checkout-right">
+      <div class="actions-row">
+        <button class="btn-clear" id="clearBtn">🗑 Clear</button>
+        <button class="btn-submit" id="submitBtn" disabled>Submit Order →</button>
+      </div>
+      <div class="status-box success order-done" id="orderDone" role="status"></div>
+      <div class="status-box" id="statusBox"></div>
+      <div class="submit-hint" id="submitHint">For printing, photocopy or scanning feel free to contact anytime.</div>
+    </div>
   </div>
-
-  <div class="actions-row">
-    <button class="btn-clear" id="clearBtn">🗑 Clear</button>
-    <button class="btn-submit" id="submitBtn" disabled>Submit Order →</button>
-  </div>
-
-  <div class="status-box success order-done" id="orderDone" role="status"></div>
-
-  <div class="submit-hint" id="submitHint">For printing, photocopy or scanning feel free to contact anytime.</div>
-  <div class="status-box" id="statusBox"></div>
 
   </div><!-- /col-left -->
   </div><!-- /layout -->
-
 </div>
 </main>
 

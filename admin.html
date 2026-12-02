@@ -132,7 +132,7 @@
 
     <div class="card">
       <h3>খরচের তালিকা</h3>
-      <div id="expList"></div>
+      <div id="expList" class="scroll-box"></div>
     </div>
   </div>
 
@@ -140,13 +140,13 @@
   <div id="tab-pending" class="hidden">
     <div class="sumline" id="pendSum"></div>
     <div class="sumline" id="printerState"></div>
-    <div id="list-pending"></div>
+    <div id="list-pending" class="scroll-box"></div>
   </div>
 
   <!-- ---- কাস্টমার ---- -->
   <div id="tab-customers" class="hidden">
     <div id="custTools">
-    <div style="margin-top:14px;"><input type="search" id="custSearch" placeholder="নাম দিয়ে খুঁজুন…"></div>
+    <div style="margin-top:8px;"><input type="search" id="custSearch" placeholder="নাম দিয়ে খুঁজুন…"></div>
     <div class="chips" id="custChips">
       <button data-f="all" class="active">সব</button>
       <button data-f="due">বাকি</button>
@@ -160,14 +160,14 @@
     </div>
     <div class="sumline" id="custSum"></div>
     </div>
-    <div id="list-customers"></div>
+    <div id="list-customers" class="scroll-box"></div>
   </div>
 
   <!-- ---- পাসওয়ার্ড ---- -->
   <div id="tab-passwords" class="hidden">
-    <div style="margin-top:14px;"><input type="search" id="passSearch" placeholder="নাম বা নম্বর দিয়ে খুঁজুন…"></div>
+    <div style="margin-top:8px;flex-shrink:0;"><input type="search" id="passSearch" placeholder="নাম বা নম্বর দিয়ে খুঁজুন…"></div>
     <div class="sumline" id="passSum"></div>
-    <div id="list-passwords"></div>
+    <div id="list-passwords" class="scroll-box"></div>
   </div>
 </div>
 </main>

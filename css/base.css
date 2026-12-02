@@ -87,6 +87,7 @@
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
 body{
+  position:relative;
   background:var(--bg-grad);
   min-height:100vh; min-height:100dvh;
   display:flex; flex-direction:column;
@@ -95,17 +96,47 @@ body{
   transition:background .2s ease, color .2s ease;
 }
 
-.page-main{flex:1; width:100%;}
+/* ব্যাকগ্রাউন্ডে ক্যাম্পাস ও প্রিন্টারের ছবি (সব পেজে হালকা ওভারলে সহ) */
+body::before{
+  content:''; position:fixed; inset:0; z-index:-2;
+  background:url('../assets/images/hero-campus.jpg') center/cover no-repeat;
+}
+body::after{
+  content:''; position:fixed; inset:0; z-index:-1;
+  background:linear-gradient(180deg, rgba(7,19,39,.84) 0%, rgba(10,25,52,.88) 55%, rgba(7,19,39,.92) 100%);
+  transition:background .2s ease;
+}
+:root[data-theme="light"] body::after{
+  background:linear-gradient(180deg, rgba(238,243,250,.82) 0%, rgba(229,237,248,.86) 55%, rgba(220,231,246,.90) 100%);
+}
+
+.page-main{flex:1; width:100%; min-height:0; display:flex; flex-direction:column;}
+
+/* বড় স্ক্রিনে পুরো পেজ স্ক্রল ছাড়া এক স্ক্রিনে ফিট */
+@media (min-width: 900px){
+  html, body{height:100dvh; overflow:hidden;}
+  .page-main{overflow:hidden;}
+}
+
+/* ---------- কাস্টম স্ক্রলবার (শুধু বক্সের ভেতরে) ---------- */
+.scroll-box{
+  scrollbar-width:thin;
+  scrollbar-color:var(--line) transparent;
+}
+.scroll-box::-webkit-scrollbar{width:6px; height:6px;}
+.scroll-box::-webkit-scrollbar-track{background:transparent;}
+.scroll-box::-webkit-scrollbar-thumb{background:var(--line); border-radius:99px;}
+.scroll-box::-webkit-scrollbar-thumb:hover{background:var(--accent-mid);}
 
 /* ---------- টপ নেভিগেশন বার ---------- */
 .site-header{
-  position:sticky; top:0; z-index:25;
+  position:sticky; top:0; z-index:25; flex-shrink:0;
   background:var(--navy-bar);
   border-bottom:1px solid rgba(255,178,56,.25);
   box-shadow:0 4px 18px rgba(4,12,28,.22);
 }
 .header-inner{
-  max-width:1180px; margin:0 auto; padding:0 18px; height:64px;
+  max-width:1240px; margin:0 auto; padding:0 18px; height:56px;
   display:flex; align-items:center; justify-content:space-between; gap:12px;
 }
 .brand{
@@ -179,15 +210,15 @@ body{
 
 /* ---------- নিচের ফুটার বার ---------- */
 .site-footer{
-  margin-top:auto;
+  margin-top:auto; flex-shrink:0;
   background:var(--navy-bar);
   border-top:2.5px solid #ffb238;
   color:#cbd8f6;
 }
 .footer-inner{
-  max-width:1180px; margin:0 auto; padding:14px 20px;
-  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 18px;
-  font-size:12.5px;
+  max-width:1240px; margin:0 auto; padding:10px 20px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 18px;
+  font-size:12px;
 }
 .footer-brand{
   display:inline-flex; align-items:center; gap:8px;
