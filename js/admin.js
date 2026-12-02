@@ -120,7 +120,7 @@ function renderPending(){
       <div class="pm">
         ${p.later ? '<span class="chip later">পরে নিবে</span>' : ''}
         ${p.due > 0 ? `<span class="chip due">বাকি ${tk(p.due)}</span>` : ''}
-        <br>${esc(p.type)} • ${n0(p.pages)} পেজ/কপি • ${tk(p.price)}
+        <br>${esc(p.type)} • ${n0(p.pages)} পেজ/কপি${p.owner ? '' : ' • ' + tk(p.price)}
       </div>
       ${jobHTML(p.job)}
       <div class="pa">
@@ -260,6 +260,10 @@ function renderCustomers(){
     return;
   }
   $('list-customers').innerHTML = list.map(c => {
+    if (c.owner) return `<div class="crow">
+      <div class="open-st" data-view="${esc(c.name)}" role="button" tabindex="0"><div class="cn">${esc(c.name)} ›</div><div class="cs">${n0(c.files)} ফাইল</div></div>
+      <div class="cb"><div class="amt c-gold">${n0(c.pages)}</div><div class="lbl c-gold">পেজ</div></div>
+    </div>`;
     let amt, lbl, cls;
     if (c.balance > 0){ amt = tk(c.balance); lbl = 'বাকি'; cls = 'c-danger'; }
     else if (c.balance < 0){ amt = tk(-c.balance); lbl = 'অগ্রিম'; cls = 'c-gold'; }
@@ -278,10 +282,10 @@ function renderDetail(c){
   const cached = viewCache && viewCache.data === D && viewCache.name === c.name;
   $('list-customers').innerHTML = `
     <button class="btn-pay btn-back">← সব কাস্টমার</button>
-    <div class="crow">
+    ${c.owner ? '' : `<div class="crow">
       ${c.name === payName ? `<div><div class="cn">${esc(c.name)}</div></div>${payFormHTML(c)}`
         : `<button class="btn-pay" data-name="${esc(c.name)}">টাকা জমা / এডিট</button>`}
-    </div>
+    </div>`}
     <div id="remindBox">${cached ? reminderHTML(viewCache.statement) : ''}</div>
     <div id="custStatement">${cached ? statementHTML(viewCache.statement) : loadingHTML('হিসাব আনা হচ্ছে…')}</div>`;
   updatePayPreview();

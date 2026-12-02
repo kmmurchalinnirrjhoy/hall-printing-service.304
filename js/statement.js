@@ -17,6 +17,20 @@ function statementHTML(s){
                : 'Paid';
   const box = (k, v, c) => `<div><small>${k}</small><b class="${c || ''}">${v}</b></div>`;
 
+  // মালিকের নিজের হিসাবে টাকা নেই, শুধু পেজ
+  if (s.owner) return `<div class="st-head">
+      <div class="st-name">${esc(s.name)}</div>
+      <div class="st-phone">${esc(s.phone || '')}</div>
+    </div>
+    <div class="st-totals">
+      ${box('Total Pages', count(t.pages))}
+      ${box('Total Files', count(t.orders))}
+    </div>
+    ${s.rows.length ? `<div class="st-scroll"><table class="st-table">
+      <thead><tr><th>Date &amp; Time</th><th>Print Type</th><th>Pages</th></tr></thead>
+      <tbody>${s.rows.map(r => `<tr><td>${esc(r.time)}</td><td>${esc(r.type.replace(/\s*\(.*?\)/g, '') || '—')}</td><td>${count(r.pages)}</td></tr>`).join('')}</tbody>
+    </table></div>` : '<div class="st-empty">এখনো কোনো হিসাব নেই।</div>'}`;
+
   const body = s.rows.map(r => `<tr>
       <td>${esc(r.time)}</td>
       <td>${esc(r.type.replace(/\s*\(.*?\)/g, '') || '—')}</td>

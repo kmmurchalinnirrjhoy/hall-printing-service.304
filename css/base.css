@@ -1,28 +1,104 @@
 /* =====================================================
-   দুই পেজের সাধারণ স্টাইল: রং, ব্যাকগ্রাউন্ড, ফন্ট
+   দুই পেজের সাধারণ স্টাইল: রং, ব্যাকগ্রাউন্ড, ফন্ট (Light ও Dark থিম)
    ===================================================== */
 
 :root{
+  color-scheme:dark;
   --navy-deep:#0a1730;
   --navy-mid:#122a52;
+  --bg-grad:linear-gradient(180deg, #0a1730 0%, #0d1c3c 45%, #0a1730 100%);
   --card:#132b56;
   --field:#0d1e40;
+  --field-alt:#0f2349;
+  --total-bg:#0a1730;
   --line:#28416f;
   --gold-1:#ffe08a;
   --gold-2:#ffb238;
   --gold-3:#ff8a1f;
+  --accent:#ffe08a;
+  --accent-mid:#ffb238;
+  --accent-bg:rgba(255,178,56,.12);
+  --accent-border:rgba(255,178,56,.35);
   --text-hi:#f4f7ff;
   --text-lo:#93a6cf;
   --text-dim:#5f74a0;
+  --link:#7bb2ff;
   --danger:#ff6b6b;
+  --danger-bg:rgba(255,107,107,.12);
+  --danger-border:rgba(255,107,107,.35);
   --ok:#57d99a;
+  --ok-bg:rgba(87,217,154,.12);
+  --ok-border:rgba(87,217,154,.35);
+  --drop-bg:rgba(255,255,255,.015);
+  --shade:rgba(3,8,20,.65);
+  --modal-shade:rgba(3,8,20,.75);
+  --busy-track:#8d7350;
+  --th-bg:#2f5be0;
+  --card-shadow:none;
+}
+
+:root[data-theme="light"]{
+  color-scheme:light;
+  --navy-deep:#eef3fb;
+  --navy-mid:#e5edf9;
+  --bg-grad:linear-gradient(180deg, #f5f8fd 0%, #ebf1fa 50%, #e4ecf8 100%);
+  --card:#ffffff;
+  --field:#f3f6fc;
+  --field-alt:#edf2fb;
+  --total-bg:#ffffff;
+  --line:#cfdcef;
+  --gold-1:#ffe08a;
+  --gold-2:#ffb238;
+  --gold-3:#ff8a1f;
+  --accent:#9a5700;
+  --accent-mid:#c46a00;
+  --accent-bg:rgba(217,119,6,.10);
+  --accent-border:rgba(217,119,6,.35);
+  --text-hi:#0f2144;
+  --text-lo:#475d85;
+  --text-dim:#6c80a3;
+  --link:#1d5fd6;
+  --danger:#d93025;
+  --danger-bg:rgba(217,48,37,.10);
+  --danger-border:rgba(217,48,37,.30);
+  --ok:#138a4e;
+  --ok-bg:rgba(19,138,78,.10);
+  --ok-border:rgba(19,138,78,.30);
+  --drop-bg:rgba(15,35,73,.02);
+  --shade:rgba(15,33,68,.38);
+  --modal-shade:rgba(15,33,68,.48);
+  --busy-track:#d7c7af;
+  --th-bg:#2450d6;
+  --card-shadow:0 4px 16px rgba(15,35,73,.06);
 }
 
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
 body{
-  background:linear-gradient(180deg, var(--navy-deep) 0%, #0d1c3c 45%, #0a1730 100%);
+  background:var(--bg-grad);
   min-height:100vh;
   font-family:'Inter',sans-serif;
   color:var(--text-hi);
+  transition:background .2s ease, color .2s ease;
+}
+
+/* ---------- থিম বাটন (Light / Dark) ---------- */
+.theme-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  height:38px; padding:0 12px; border-radius:11px;
+  background:var(--card); border:1px solid var(--line); color:var(--text-hi);
+  font-family:'Inter',sans-serif; font-size:12.5px; font-weight:700;
+  cursor:pointer; box-shadow:var(--card-shadow);
+  transition:background .15s, border-color .15s, transform .1s;
+}
+.theme-btn:hover{border-color:var(--gold-2); background:var(--navy-mid);}
+.theme-btn:active{transform:scale(.97);}
+.theme-btn .th-ic{font-size:15px; line-height:1;}
+
+.theme-btn.floating{
+  position:absolute; top:14px; right:14px; z-index:6;
+}
+@media (max-width: 420px){
+  .theme-btn.floating .th-txt{display:none;}
+  .theme-btn.floating{width:40px; padding:0;}
 }

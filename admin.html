@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a1730">
 <title>Admin — Hall Printing</title>
+<script>(function(){try{var t=localStorage.getItem('hp_theme');if(t!=='light'&&t!=='dark')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
@@ -18,6 +20,7 @@
 <div class="login" id="loginView">
   <!-- লগইনের আগে ওয়েবসাইটের সাধারণ মেনু -->
   <button class="menu-btn" id="siteMenuBtn" aria-label="মেনু"><span></span></button>
+  <button type="button" class="theme-btn floating" data-theme-toggle aria-label="থিম বদলান"><span class="th-ic">☀️</span><span class="th-txt">Light</span></button>
   <div class="drawer-shade" id="siteDrawerShade"></div>
   <nav class="drawer" id="siteDrawer"></nav>
 
@@ -49,6 +52,7 @@
       <div class="upd" id="updTime"></div>
     </div>
     <div class="tb-actions">
+      <button type="button" class="icon-btn theme-btn" data-theme-toggle aria-label="থিম বদলান"><span class="th-ic">☀️</span></button>
       <button class="icon-btn add" id="addBtn">＋ এড</button>
       <button class="icon-btn" id="refreshBtn">↻ রিফ্রেশ</button>
     </div>
@@ -153,6 +157,7 @@
 
 <script src="js/config.js"></script>
 <script src="js/utils.js"></script>
+<script src="js/theme.js"></script>
 <script src="js/database.js"></script>
 <script src="js/session.js"></script>
 <script src="js/menu.js"></script>

@@ -15,19 +15,20 @@
 .menu-btn span::before{top:-6px;}
 .menu-btn span::after{top:6px;}
 .drawer-shade{
-  position:fixed; inset:0; z-index:30; background:rgba(3,8,20,.65);
+  position:fixed; inset:0; z-index:30; background:var(--shade);
   opacity:0; visibility:hidden; transition:.2s;
 }
 .drawer-shade.open{opacity:1; visibility:visible;}
 .drawer{
   position:fixed; top:0; bottom:0; left:0; z-index:31; width:min(290px, 82vw); overflow-y:auto;
   background:var(--card); border-right:1px solid var(--line); border-radius:0 18px 18px 0;
+  box-shadow:var(--card-shadow);
   transform:translateX(-100%); visibility:hidden; transition:.22s;
 }
 .drawer.open{transform:none; visibility:visible;}
 .drawer-head{
   padding:24px 20px 16px; border-bottom:1px solid var(--line);
-  font-family:'Baloo 2',sans-serif; font-weight:800; font-size:20px; color:var(--gold-1);
+  font-family:'Baloo 2',sans-serif; font-weight:800; font-size:20px; color:var(--accent);
 }
 .drawer-head small{display:block; font-family:'Inter',sans-serif; font-size:12.5px; font-weight:600; color:var(--text-lo); margin-top:2px;}
 .drawer a{

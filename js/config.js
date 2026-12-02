@@ -3,7 +3,7 @@
    ===================================================== */
 
 // Google Apps Script Web App URL (দুই পেজই এটা ব্যবহার করে)
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzUywkEhr3OapHuvLWD29NsdgHMY727fTj0vPKSv8Kv1PQ96ZkJV3iCpd6TVt24Ojm10g/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxrxe1ZlFiYxKAMx2-bFSeXGvghX82-4bmTmCg2JHWtblnx-0oLGTEk_OVNFSYR4FdL/exec";
 
 // ---- WhatsApp number (country code সহ, + ছাড়া) ----
 const WHATSAPP_NUMBER = "8801521794786";
