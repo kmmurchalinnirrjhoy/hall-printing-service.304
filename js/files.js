@@ -17,7 +17,7 @@ function analyzeColor(ctx, w, h){
 }
 
 function optionsHTML(selectedValue){
-  let html = `<option value="" disabled ${!selectedValue ? 'selected' : ''}>বেছে নিন</option>`;
+  let html = `<option value="" disabled ${!selectedValue ? 'selected' : ''}>Select Print Mode</option>`;
   PRINT_TYPES.forEach(pt => {
     html += `<option value="${esc(pt.value)}" ${pt.value === selectedValue ? 'selected' : ''}>${esc(pt.value)}</option>`;
   });
@@ -32,7 +32,7 @@ function renderCard(entry){
     <span class="fname" title="${esc(entry.file.name)}">📄 ${esc(entry.file.name)}</span>
     <div class="f-pages hidden">
       <label>Pages <span class="pageTotal"></span></label>
-      <input type="text" class="pageRange" placeholder="সব (যেমন 1-4, 8)" autocomplete="off">
+      <input type="text" class="pageRange" placeholder="All (e.g. 1-4, 8)" autocomplete="off">
     </div>
     <div class="f-mode">
       <label>Print Mode</label>
@@ -46,7 +46,7 @@ function renderCard(entry){
         <button type="button" data-action="inc">+</button>
       </div>
     </div>
-    <div class="coverage-badge"><span>স্ক্যান হচ্ছে…</span></div>
+    <div class="coverage-badge"><span>Scanning…</span></div>
     <span class="rm" data-action="remove">✕</span>
   `;
   filesList.appendChild(div);
@@ -78,7 +78,7 @@ async function scanFile(entry){
         if (card){
           card.classList.add('has-pages');
           card.querySelector('.f-pages').classList.remove('hidden');
-          card.querySelector('.pageTotal').textContent = `(মোট ${pdf.numPages})`;
+          card.querySelector('.pageTotal').textContent = `(${pdf.numPages} pages)`;
         }
       }
       for (let i = 1; i <= pdf.numPages; i++){
@@ -91,7 +91,7 @@ async function scanFile(entry){
         const ctx = canvas.getContext('2d');
         await page.render({canvasContext: ctx, viewport: vp}).promise;
         entry.pageColorPercents.push(analyzeColor(ctx, canvas.width, canvas.height));
-        entry.badgeText = `স্ক্যান হচ্ছে… (${i}/${pdf.numPages})`;
+        entry.badgeText = `Scanning… (${i}/${pdf.numPages})`;
         updateCardUI(entry);
       }
     } else if (file.type.startsWith('image/')){
@@ -119,11 +119,11 @@ async function addFiles(fileList){
   const arr = Array.from(fileList);
   for (const file of arr){
     if (!(file.type === 'application/pdf' || file.type.startsWith('image/'))){
-      alert(`"${file.name}" সমর্থিত ফরম্যাট নয়। শুধু PDF অথবা Image দিন।`);
+      alert(`"${file.name}" is not a supported format. Please upload PDF or Image files only.`);
       continue;
     }
     if (file.size > 10 * 1024 * 1024){
-      alert(`"${file.name}" এর সাইজ ১০MB এর বেশি।`);
+      alert(`"${file.name}" exceeds the 10MB file size limit.`);
       continue;
     }
     const entry = {
@@ -137,7 +137,7 @@ async function addFiles(fileList){
       range: '', totalPages: 0, selected: null, cut: null,
       ready: false,
       total: 0, price: 0, pageCountUsed: 0,
-      badgeText: 'স্ক্যান হচ্ছে…'
+      badgeText: 'Scanning…'
     };
     filesData.push(entry);
     renderCard(entry);

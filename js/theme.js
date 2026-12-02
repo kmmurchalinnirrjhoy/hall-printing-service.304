@@ -22,7 +22,7 @@
     const nextIsDark = t === 'light';
     const icon = nextIsDark ? '🌙' : '☀️';
     const label = nextIsDark ? 'Dark' : 'Light';
-    const title = nextIsDark ? 'Dark মোডে যান' : 'Light মোডে যান';
+    const title = nextIsDark ? 'Switch to Dark mode' : 'Switch to Light mode';
 
     document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
       const ic = btn.querySelector('.th-ic');
@@ -48,7 +48,7 @@
       const show = input.type === 'password';
       input.type = show ? 'text' : 'password';
       eyeBtn.textContent = show ? '🙈' : '👁️';
-      eyeBtn.setAttribute('aria-label', show ? 'পাসওয়ার্ড লুকান' : 'পাসওয়ার্ড দেখুন');
+      eyeBtn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
     }
   });
 

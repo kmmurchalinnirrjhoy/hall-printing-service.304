@@ -8,12 +8,12 @@ function recalcOne(entry){
   entry.copies = copies;
 
   if (entry.status === 'scanning'){
-    entry.badgeText = 'স্ক্যান হচ্ছে…';
+    entry.badgeText = 'Scanning…';
     entry.total = 0; entry.price = 0; entry.pageCountUsed = 0; entry.ready = false;
     return;
   }
   if (entry.status === 'error'){
-    entry.badgeText = 'ফাইল স্ক্যান করতে সমস্যা হয়েছে।';
+    entry.badgeText = 'Failed to scan file.';
     entry.total = 0; entry.price = 0; entry.pageCountUsed = 0; entry.ready = false;
     return;
   }
@@ -32,7 +32,7 @@ function recalcOne(entry){
 
   const pt = PRINT_TYPES.find(p => p.value === entry.printType);
   if (!pt){
-    entry.badgeText = entry.pageColorPercents.length ? 'Print Type বেছে নিন' : 'ফাইল আপলোড হচ্ছে…';
+    entry.badgeText = entry.pageColorPercents.length ? 'Select Print Mode' : 'Uploading file…';
     entry.total = 0; entry.price = 0; entry.pageCountUsed = 0; entry.ready = false;
     return;
   }
@@ -41,13 +41,13 @@ function recalcOne(entry){
     entry.total = pt.min * copies;
     entry.price = pt.min;
     entry.pageCountUsed = copies;
-    entry.badgeText = `Flat rate <b>৳${pt.min.toFixed(2)}/copy</b> — কোনো color scan লাগবে না`;
+    entry.badgeText = `Flat rate <b>৳${pt.min.toFixed(2)}/copy</b> — no color scan needed`;
     entry.ready = true;
     return;
   }
 
   if (!entry.pageColorPercents.length){
-    entry.badgeText = 'ফাইল আপলোড করুন…';
+    entry.badgeText = 'Upload a file…';
     entry.total = 0; entry.price = 0; entry.pageCountUsed = 0; entry.ready = false;
     return;
   }

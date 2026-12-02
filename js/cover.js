@@ -19,11 +19,11 @@ function optionList(values, selected){
 function renderCovers(){
   coverList.innerHTML = covers.map(c => `
     <div class="cover-row" data-id="${c.id}">
-      <div class="cv-dept"><label>Department</label><select data-key="dept"><option value="">বেছে নিন</option>${optionList(Object.keys(COVER_FILES), c.dept)}</select></div>
+      <div class="cv-dept"><label>Department</label><select data-key="dept"><option value="">Select</option>${optionList(Object.keys(COVER_FILES), c.dept)}</select></div>
       <div class="cv-type"><label>Type</label><select data-key="type">${optionList(Object.keys(COVER_FILES.CSE), c.type)}</select></div>
       <div class="cv-color"><label>Color Type</label><select data-key="color">${optionList(Object.keys(COVER_COLORS), c.color)}</select></div>
       <div class="cv-copy"><label>Copies</label><input type="number" data-key="copies" min="1" step="1" inputmode="numeric" value="${esc(c.copies)}"></div>
-      <button type="button" class="cv-rm" aria-label="বাদ দিন">✕</button>
+      <button type="button" class="cv-rm" aria-label="Remove">✕</button>
     </div>`).join('');
 }
 

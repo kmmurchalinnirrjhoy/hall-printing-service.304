@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,7 +17,7 @@
 <header class="site-header">
   <div class="header-inner">
     <div style="display:flex;align-items:center;gap:10px;">
-      <button class="menu-btn" id="menuBtn" aria-label="মেনু"><span></span></button>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span></button>
       <a class="brand" href="./">
         <span class="brand-ic" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -27,7 +27,7 @@
     </div>
     <div class="header-nav">
       <nav class="nav-links" id="topNav"></nav>
-      <button type="button" class="theme-btn" data-theme-toggle aria-label="থিম বদলান"><span class="th-ic">🌙</span><span class="th-txt">Dark</span></button>
+      <button type="button" class="theme-btn" data-theme-toggle aria-label="Toggle theme"><span class="th-ic">🌙</span><span class="th-txt">Dark</span></button>
     </div>
   </div>
 </header>
@@ -72,10 +72,10 @@
   <div class="card og-info">
 
     <label for="custName">Customer Name</label>
-    <input type="text" id="custName" placeholder="আপনার নাম লিখুন">
+    <input type="text" id="custName" placeholder="Enter your name">
 
     <div id="phoneField">
-      <label for="custPhone" style="margin-top:14px;">WhatsApp নম্বর (না দিলেও চলবে)</label>
+      <label for="custPhone" style="margin-top:14px;">WhatsApp Number (optional)</label>
       <input type="tel" id="custPhone" autocomplete="tel" placeholder="01XXXXXXXXX">
     </div>
 
@@ -83,16 +83,16 @@
       <span class="ic">📄</span>
       <div class="t1">Click to upload files</div>
       <div class="t2">PDF &amp; Images (Max 10MB) A4 Size Only</div>
-      <div class="t3">একাধিক ফাইল সাপোর্টেড</div>
+      <div class="t3">Multiple files supported</div>
       <input type="file" id="fileInput" accept="application/pdf,image/*" multiple style="display:none">
     </div>
 
   </div>
 
   <div class="og-cover" id="coverBox">
-    <button type="button" class="cover-open" id="coverOpen">＋ কভার পেজ</button>
+    <button type="button" class="cover-open" id="coverOpen">＋ Cover Page</button>
     <div class="card cover-card">
-      <div class="cover-title">📘 কভার পেজ</div>
+      <div class="cover-title">📘 Cover Page</div>
       <div id="coverList"></div>
       <button type="button" class="cover-add" id="coverAdd">Add more <b>+</b></button>
     </div>
@@ -107,8 +107,8 @@
     <div class="checkrow" id="collectLaterRow">
       <input type="checkbox" id="collectLater">
       <div>
-        <div class="ctext">প্রিন্ট এখনই সংগ্রহ করবো না</div>
-        <div class="csub">অর্ডার সাবমিট করছি, প্রিন্ট পরে এসে সংগ্রহ করবো।</div>
+        <div class="ctext">Collect prints later</div>
+        <div class="csub">Submit the order now and pick up your prints later.</div>
       </div>
     </div>
   </div>

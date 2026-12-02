@@ -154,7 +154,7 @@ submitBtn.addEventListener('click', async () => {
   const session = getSession();
   const phoneText = session ? '' : custPhoneInput.value.trim();
   if (phoneText && !normPhone(phoneText)){
-    setStatus('error', 'WhatsApp নম্বর ঠিক নয় (01XXXXXXXXX)। ঠিক করুন বা ঘরটা ফাঁকা রাখুন।');
+    setStatus('error', 'Invalid WhatsApp number (use 01XXXXXXXXX). Please fix it or leave it blank.');
     return;
   }
 
@@ -172,7 +172,7 @@ submitBtn.addEventListener('click', async () => {
       console.error(err);
       orderGrid.inert = false;
       submitBtn.disabled = false;
-      setStatus('error', `"${e.file.name}" থেকে পেজ আলাদা করা গেল না। Pages ঘর ফাঁকা রাখলে পুরো ফাইল যাবে।`);
+      setStatus('error', `Could not extract pages from "${e.file.name}". Leave the Pages field blank to send the whole file.`);
       return;
     }
   }
@@ -217,7 +217,7 @@ submitBtn.addEventListener('click', async () => {
       clearSession(); custNameInput.value = '';
       applySession();
       submitBtn.textContent = 'Submit Order →';
-      setStatus('error', 'লগইনের মেয়াদ শেষ। আবার লগ ইন করে সাবমিট করুন, অথবা নাম লিখে সাবমিট করুন।');
+      setStatus('error', 'Your session expired. Please log in again to submit, or enter your name and submit.');
     } else {
       throw new Error(result.message || 'unknown error');
     }

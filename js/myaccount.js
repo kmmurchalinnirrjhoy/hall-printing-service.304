@@ -28,13 +28,13 @@ function sessionExpired(){
   clearSession();
   location.hash = 'login';
   route();
-  setMsg($('loginView').querySelector('.msg'), 'আবার লগ ইন করুন', 'err');
+  setMsg($('loginView').querySelector('.msg'), 'Please log in again', 'err');
 }
 
 async function loadAccount(){
   const seq = ++loadSeq;
   const msg = $('accountMsg');
-  $('statement').innerHTML = loadingHTML('হিসাব আনা হচ্ছে…');
+  $('statement').innerHTML = loadingHTML('Loading statement…');
   $('defaultNote').classList.add('hidden');
   setMsg(msg, '');
   try{
@@ -47,10 +47,10 @@ async function loadAccount(){
       $('statement').innerHTML = statementHTML({...r.data, name: shortName(r.data.name, r.data.phone)});
       $('defaultNote').classList.toggle('hidden', !r.isDefault);
     } else if (r.code === 'BAD_SESSION') sessionExpired();
-    else { $('statement').innerHTML = ''; setMsg(msg, r.message || 'সমস্যা হয়েছে', 'err'); }
+    else { $('statement').innerHTML = ''; setMsg(msg, r.message || 'Something went wrong', 'err'); }
   }catch(err){
     console.error(err);
-    if (seq === loadSeq){ $('statement').innerHTML = ''; setMsg(msg, 'সংযোগে সমস্যা হয়েছে। রিফ্রেশ করুন।', 'err'); }
+    if (seq === loadSeq){ $('statement').innerHTML = ''; setMsg(msg, 'Connection error. Please refresh and try again.', 'err'); }
   }
 }
 
@@ -64,15 +64,15 @@ function onSubmit(formId, build, done){
     const payload = build();
     if (typeof payload === 'string') return setMsg(msg, payload, 'err');
     btn.disabled = true;
-    setMsg(msg, 'অপেক্ষা করুন…');
+    setMsg(msg, 'Please wait…');
     try{
       const r = await customerApi(payload);
       if (r.status === 'ok'){ saveSession(r); done(msg); }
       else if (r.code === 'BAD_SESSION') sessionExpired();
-      else setMsg(msg, r.message === 'Unknown action' ? 'সার্ভার আপডেট হয়নি' : (r.message || 'সমস্যা হয়েছে'), 'err');
+      else setMsg(msg, r.message === 'Unknown action' ? 'Server is not updated' : (r.message || 'Something went wrong'), 'err');
     }catch(err){
       console.error(err);
-      setMsg(msg, 'সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।', 'err');
+      setMsg(msg, 'Connection error. Please try again.', 'err');
     }
     btn.disabled = false;
   });
@@ -82,15 +82,15 @@ const goAccount = () => { location.hash = 'account'; };
 
 onSubmit('signupView', () => {
   const name = $('suName').value.trim(), phone = normPhone($('suPhone').value);
-  if (!name) return 'নাম লিখুন';
-  if (!phone) return 'সঠিক ফোন নম্বর দিন (01XXXXXXXXX)';
+  if (!name) return 'Please enter your name';
+  if (!phone) return 'Please enter a valid phone number (01XXXXXXXXX)';
   return {action: 'signup', name, phone};
 }, goAccount);
 
 onSubmit('loginView', () => {
   const phone = normPhone($('liPhone').value), password = $('liPass').value.trim();
-  if (!phone) return 'সঠিক ফোন নম্বর দিন (01XXXXXXXXX)';
-  if (!password) return 'পাসওয়ার্ড দিন';
+  if (!phone) return 'Please enter a valid phone number (01XXXXXXXXX)';
+  if (!password) return 'Please enter your password';
   return {action: 'login', phone, password};
 }, () => {
   if (location.hash === '#password') route();   // পাসওয়ার্ড বদলানোর লিংক থেকে এলে
@@ -99,11 +99,11 @@ onSubmit('loginView', () => {
 
 onSubmit('passwordView', () => {
   const oldPassword = $('pwOld').value.trim(), newPassword = $('pwNew').value.trim();
-  if (!oldPassword) return 'এখনকার পাসওয়ার্ড দিন';
-  if (newPassword.length < 4) return 'নতুন পাসওয়ার্ড অন্তত ৪ অক্ষরের দিন';
-  if (newPassword !== $('pwAgain').value.trim()) return 'নতুন পাসওয়ার্ড দুই ঘরে মিলছে না';
+  if (!oldPassword) return 'Please enter your current password';
+  if (newPassword.length < 4) return 'New password must be at least 4 characters';
+  if (newPassword !== $('pwAgain').value.trim()) return 'New passwords do not match';
   return {action: 'changePassword', token: getSession().token, oldPassword, newPassword};
-}, msg => { $('passwordView').reset(); setMsg(msg, 'পাসওয়ার্ড বদলানো হয়েছে ✓', 'ok'); });
+}, msg => { $('passwordView').reset(); setMsg(msg, 'Password updated ✓', 'ok'); });
 
 // ---- পাসওয়ার্ড ভুলে গেলে WhatsApp মেসেজ (Sheet-এর নাম ও নম্বরসহ) ----
 
@@ -124,12 +124,12 @@ function fetchName(phone){
 
 // নাম আনা না গেলে শুধু নম্বরসহ মেসেজ যাবে
 function forgotURL(phone, name){
-  const msg = `আমি আমার পাসওয়ার্ড ভুলে গেছি।\n${name ? `নাম: ${name}\n` : ''}ফোন নম্বর: ${phone}`;
+  const msg = `I forgot my account password.\n${name ? `Name: ${name}\n` : ''}Phone: ${phone}`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
 }
 
 const loginMsg = (text, kind) => setMsg($('loginView').querySelector('.msg'), text, kind);
-const NO_ACCOUNT_TEXT = 'এই নম্বরে কোনো অ্যাকাউন্ট নেই';
+const NO_ACCOUNT_TEXT = 'No account found for this phone number';
 
 $('liPhone').addEventListener('input', () => {
   const phone = normPhone($('liPhone').value);
@@ -140,7 +140,7 @@ $('forgotLink').addEventListener('click', e => {
   const phone = normPhone($('liPhone').value);
   if (!phone){
     e.preventDefault();
-    loginMsg('আগে উপরের ঘরে আপনার ফোন নম্বর লিখুন (01XXXXXXXXX)', 'err');
+    loginMsg('Please enter your phone number above first (01XXXXXXXXX)', 'err');
     $('liPhone').focus();
     return;
   }
@@ -153,7 +153,7 @@ $('forgotLink').addEventListener('click', e => {
   }
   // নাম এখনো আসেনি: ব্রাউজার যেন আটকে না দেয়, তাই ট্যাব এখনই খুলে রাখা
   e.preventDefault();
-  loginMsg('অপেক্ষা করুন…');
+  loginMsg('Please wait…');
   const tab = window.open('', '_blank');
   if (tab) tab.opener = null;
   item.promise.then(() => {

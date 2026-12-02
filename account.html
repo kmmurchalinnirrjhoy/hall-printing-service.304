@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#eef3fa">
-<title>আমার হিসাব — Hall Printing</title>
+<title>My Account — Hall Printing</title>
 <script>(function(){try{var t=localStorage.getItem('hp_theme');if(t!=='light'&&t!=='dark')t='light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@
 <header class="site-header">
   <div class="header-inner">
     <div style="display:flex;align-items:center;gap:10px;">
-      <button class="menu-btn" id="menuBtn" aria-label="মেনু"><span></span></button>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span></button>
       <a class="brand" href="./">
         <span class="brand-ic" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -29,7 +29,7 @@
     </div>
     <div class="header-nav">
       <nav class="nav-links" id="topNav"></nav>
-      <button type="button" class="theme-btn" data-theme-toggle aria-label="থিম বদলান"><span class="th-ic">🌙</span><span class="th-txt">Dark</span></button>
+      <button type="button" class="theme-btn" data-theme-toggle aria-label="Toggle theme"><span class="th-ic">🌙</span><span class="th-txt">Dark</span></button>
     </div>
   </div>
 </header>
@@ -66,37 +66,37 @@
     </div>
 
     <div class="auth-forms">
-      <!-- ---- সাইন আপ ---- -->
+      <!-- ---- Sign Up ---- -->
       <form class="card-form hidden" id="signupView" novalidate>
         <div class="auth-badge" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
         </div>
-        <h2>সাইন আপ</h2>
-        <div class="auth-sub">আপনার প্রিন্টের হিসাব দেখতে নতুন অ্যাকাউন্ট খুলুন</div>
-        <label for="suName">নাম</label>
+        <h2>Sign Up</h2>
+        <div class="auth-sub">Create an account to track your printing statement</div>
+        <label for="suName">Full Name</label>
         <div class="field-wrap">
           <span class="f-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-          <input type="text" id="suName" autocomplete="name" placeholder="আপনার নাম লিখুন">
+          <input type="text" id="suName" autocomplete="name" placeholder="Enter your name">
         </div>
-        <label for="suPhone">ফোন নম্বর</label>
+        <label for="suPhone">Phone Number</label>
         <div class="field-wrap">
           <span class="f-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
           <input type="tel" id="suPhone" autocomplete="tel" placeholder="01XXXXXXXXX">
         </div>
-        <div class="hint">আপনার পাসওয়ার্ড হবে <b>01234</b>, পরে নিজের মতো বদলাতে পারবেন।</div>
-        <button class="btn-main">অ্যাকাউন্ট খুলুন</button>
+        <div class="hint">Your initial password will be <b>01234</b>. You can change it later.</div>
+        <button class="btn-main">Create Account</button>
         <div class="msg"></div>
-        <div class="auth-or">অথবা</div>
-        <a class="btn-outline" href="#login">অ্যাকাউন্ট আছে? লগ ইন করুন</a>
+        <div class="auth-or">or</div>
+        <a class="btn-outline" href="#login">Already have an account? Log In</a>
       </form>
 
-      <!-- ---- লগ ইন ---- -->
+      <!-- ---- Log In ---- -->
       <form class="card-form hidden" id="loginView" novalidate>
         <div class="auth-badge" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </div>
         <h2>Customer Login</h2>
-        <div class="auth-sub">ফোন নম্বর ও পাসওয়ার্ড দিয়ে লগ ইন করুন</div>
+        <div class="auth-sub">Enter your phone number and password to continue</div>
         <label for="liPhone">Phone Number</label>
         <div class="field-wrap">
           <span class="f-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
@@ -105,59 +105,59 @@
         <label for="liPass">Password</label>
         <div class="field-wrap has-eye">
           <span class="f-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-          <input type="password" id="liPass" autocomplete="current-password" placeholder="পাসওয়ার্ড (প্রথমবার 01234)">
-          <button type="button" class="eye-btn" data-eye="liPass" aria-label="পাসওয়ার্ড দেখুন">👁️</button>
+          <input type="password" id="liPass" autocomplete="current-password" placeholder="Password (default: 01234)">
+          <button type="button" class="eye-btn" data-eye="liPass" aria-label="Show password">👁️</button>
         </div>
         <div class="auth-row">
-          <a class="link-inline" id="forgotLink" href="#" target="_blank" rel="noopener">পাসওয়ার্ড ভুলে গেছেন?</a>
+          <a class="link-inline" id="forgotLink" href="#" target="_blank" rel="noopener">Forgot Password?</a>
         </div>
-        <button class="btn-main">লগ ইন</button>
+        <button class="btn-main">Log In</button>
         <div class="msg"></div>
         <div class="auth-or">or</div>
-        <a class="btn-outline" href="#signup">নতুন অ্যাকাউন্ট খুলুন (Sign Up)</a>
+        <a class="btn-outline" href="#signup">Create New Account (Sign Up)</a>
       </form>
 
-      <!-- ---- পাসওয়ার্ড বদল ---- -->
+      <!-- ---- Change Password ---- -->
       <form class="card-form hidden" id="passwordView" novalidate>
         <div class="auth-badge" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
         </div>
-        <h2>পাসওয়ার্ড বদলান</h2>
-        <div class="auth-sub">নিরাপত্তার জন্য নতুন পাসওয়ার্ড সেট করুন</div>
-        <label for="pwOld">এখনকার পাসওয়ার্ড</label>
+        <h2>Change Password</h2>
+        <div class="auth-sub">Set a new password to secure your account</div>
+        <label for="pwOld">Current Password</label>
         <div class="field-wrap has-eye">
           <span class="f-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
           <input type="password" id="pwOld" autocomplete="current-password">
-          <button type="button" class="eye-btn" data-eye="pwOld" aria-label="পাসওয়ার্ড দেখুন">👁️</button>
+          <button type="button" class="eye-btn" data-eye="pwOld" aria-label="Show password">👁️</button>
         </div>
-        <label for="pwNew">নতুন পাসওয়ার্ড (অন্তত ৪ অক্ষর)</label>
+        <label for="pwNew">New Password (at least 4 characters)</label>
         <div class="field-wrap has-eye">
           <span class="f-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
           <input type="password" id="pwNew" autocomplete="new-password">
-          <button type="button" class="eye-btn" data-eye="pwNew" aria-label="পাসওয়ার্ড দেখুন">👁️</button>
+          <button type="button" class="eye-btn" data-eye="pwNew" aria-label="Show password">👁️</button>
         </div>
-        <label for="pwAgain">নতুন পাসওয়ার্ড আবার</label>
+        <label for="pwAgain">Confirm New Password</label>
         <div class="field-wrap has-eye">
           <span class="f-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
           <input type="password" id="pwAgain" autocomplete="new-password">
-          <button type="button" class="eye-btn" data-eye="pwAgain" aria-label="পাসওয়ার্ড দেখুন">👁️</button>
+          <button type="button" class="eye-btn" data-eye="pwAgain" aria-label="Show password">👁️</button>
         </div>
-        <button class="btn-main">সেভ করুন</button>
+        <button class="btn-main">Save Password</button>
         <div class="msg"></div>
-        <div class="auth-or">অথবা</div>
-        <a class="btn-outline" href="#account">হিসাবে ফিরে যান</a>
+        <div class="auth-or">or</div>
+        <a class="btn-outline" href="#account">Back to Account</a>
       </form>
     </div>
   </div>
 
-  <!-- ---- হিসাব ---- -->
+  <!-- ---- Statement ---- -->
   <div class="hidden" id="accountView">
-    <div class="notice hidden" id="defaultNote">আপনি এখনো শুরুর পাসওয়ার্ড ব্যবহার করছেন। নিরাপত্তার জন্য <a href="#password">বদলে নিতে পারেন</a>।</div>
+    <div class="notice hidden" id="defaultNote">You are still using the default password. For security, <a href="#password">change it now</a>.</div>
     <div class="msg" id="accountMsg"></div>
     <div id="statement"></div>
     <div class="actions">
-      <button type="button" id="reloadBtn">↻ রিফ্রেশ</button>
-      <a href="./">নতুন অর্ডার</a>
+      <button type="button" id="reloadBtn">↻ Refresh</button>
+      <a href="./">New Order</a>
     </div>
   </div>
 </div>

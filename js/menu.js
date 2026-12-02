@@ -24,18 +24,18 @@
 
     drawer.innerHTML =
       `<div class="drawer-head">Hall Printing Service${s ? `<small>${esc(shortName(s.name, s.phone))}</small>` : ''}</div>` +
-      item('./', '🖨️', 'অর্ডার করুন') +
+      item('./', '🖨️', 'Order Print') +
       (s
-        ? item('account#account', '📒', 'আমার হিসাব') +
-          item('account#password', '🔑', 'পাসওয়ার্ড বদলান') +
-          item('#', '↩️', 'লগ আউট', 'menuLogout')
-        : item('account#signup', '📝', 'সাইন আপ') +
-          item('account#login', '👤', 'লগ ইন')) +
-      '<hr><div class="drawer-label">যোগাযোগ</div>' +
+        ? item('account#account', '📒', 'My Account') +
+          item('account#password', '🔑', 'Change Password') +
+          item('#', '↩️', 'Log Out', 'menuLogout')
+        : item('account#signup', '📝', 'Sign Up') +
+          item('account#login', '👤', 'Log In')) +
+      '<hr><div class="drawer-label">Contact</div>' +
       outside(`https://wa.me/${WHATSAPP_NUMBER}`, '💬', 'WhatsApp') +
-      outside(FACEBOOK_URL, '✉️', 'Facebook মেসেজ') +
+      outside(FACEBOOK_URL, '✉️', 'Facebook Message') +
       // কাস্টমার লগইন থাকলে অ্যাডমিন অপশন দেখাবে না
-      (s ? '' : '<hr>' + item('admin', '⚙️', 'অ্যাডমিন'));
+      (s ? '' : '<hr>' + item('admin', '⚙️', 'Admin'));
 
     if (topNav){
       const tLink = (href, text, cls, id) =>
@@ -46,8 +46,8 @@
       topNav.innerHTML =
         tLink('./', 'Home') +
         (s
-          ? tLink('account#account', 'আমার হিসাব') +
-            tLink('#', 'লগ আউট', '', 'topLogout')
+          ? tLink('account#account', 'My Account') +
+            tLink('#', 'Log Out', '', 'topLogout')
           : (!isAdmin ? tLink('account#login', 'My Account') : '')) +
         tOut(`https://wa.me/${WHATSAPP_NUMBER}`, 'Help') +
         (s ? '' : '<span class="nav-sep"></span>' + (isAdmin ? tLink('account#login', 'Log In', 'nav-cta') : tLink('admin', 'Admin Login', 'nav-cta')));
