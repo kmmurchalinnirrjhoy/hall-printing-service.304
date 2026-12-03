@@ -14,13 +14,13 @@ function parsePages(text, total){
   const picked = new Set();
   for (const part of clean.split(',').map(p => p.trim()).filter(Boolean)){
     const m = part.match(/^(\d+)(?:\s*-\s*(\d+))?$/);
-    if (!m) return {error: 'Enter pages like: 1-4, 8'};
+    if (!m) return {error: 'পেজ এভাবে লিখুন: 1-4, 8'};
     const from = Number(m[1]), to = Number(m[2] || m[1]);
-    if (from < 1 || to > total || from > total) return {error: `Pages in this file range from 1 to ${total}`};
-    if (from > to) return {error: 'Start page must be smaller, e.g. 1-4'};
+    if (from < 1 || to > total || from > total) return {error: `এই ফাইলে পেজ ১ থেকে ${total} পর্যন্ত`};
+    if (from > to) return {error: 'ছোট পেজ আগে লিখুন, যেমন 1-4'};
     for (let i = from; i <= to; i++) picked.add(i);
   }
-  if (!picked.size) return {error: 'Enter pages like: 1-4, 8'};
+  if (!picked.size) return {error: 'পেজ এভাবে লিখুন: 1-4, 8'};
   return {pages: [...picked].sort((a, b) => a - b)};
 }
 

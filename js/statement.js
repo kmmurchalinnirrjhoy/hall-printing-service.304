@@ -29,7 +29,7 @@ function statementHTML(s){
     ${s.rows.length ? `<div class="st-scroll"><table class="st-table">
       <thead><tr><th>Date &amp; Time</th><th>Print Type</th><th>Pages</th></tr></thead>
       <tbody>${s.rows.map(r => `<tr><td>${esc(r.time)}</td><td>${esc(r.type.replace(/\s*\(.*?\)/g, '') || '—')}</td><td>${count(r.pages)}</td></tr>`).join('')}</tbody>
-    </table></div>` : '<div class="st-empty">No statement entries yet.</div>'}`;
+    </table></div>` : '<div class="st-empty">এখনো কোনো হিসাব নেই।</div>'}`;
 
   const body = s.rows.map(r => `<tr>
       <td>${esc(r.time)}</td>
@@ -56,5 +56,5 @@ function statementHTML(s){
     ${s.rows.length ? `<div class="st-scroll"><table class="st-table">
       <thead><tr><th>Date &amp; Time</th><th>Print Type</th><th>Price</th><th>Pages</th><th>Total Bill</th><th>Paid</th><th>Balance</th></tr></thead>
       <tbody>${body}</tbody>
-    </table></div>` : '<div class="st-empty">No statement entries yet.</div>'}`;
+    </table></div>` : '<div class="st-empty">এখনো কোনো হিসাব নেই।</div>'}`;
 }

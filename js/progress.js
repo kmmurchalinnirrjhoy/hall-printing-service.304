@@ -19,7 +19,7 @@ function startProgress(bytes){
   const started = Date.now();
 
   submitBtn.classList.add('busy');
-  submitBtn.innerHTML = '<i class="btn-spin"></i>Submitting…';
+  submitBtn.innerHTML = '<i class="btn-spin"></i>পাঠানো হচ্ছে…';
 
   const tick = () => {
     const sec = (Date.now() - started) / 1000;
@@ -41,11 +41,11 @@ function stopProgress(){
 
 // ব্যর্থ হলে লাল বার্তা ও আবার চেষ্টার বাটন
 function showFailure(){
-  setStatus('error', 'Could not confirm whether your order was submitted. Check your internet and try again without changing anything — your order will not be duplicated.');
+  setStatus('error', 'অর্ডার জমা হয়েছে কিনা নিশ্চিত হওয়া যায়নি। ইন্টারনেট দেখে, কিছু না বদলে আবার চেষ্টা করুন। অর্ডার দুইবার জমা হবে না।');
   const retry = document.createElement('button');
   retry.type = 'button';
   retry.className = 'btn-retry';
-  retry.textContent = '↻ Try Again';
+  retry.textContent = '↻ আবার চেষ্টা করুন';
   retry.addEventListener('click', () => submitBtn.click());
   statusBox.appendChild(retry);
 }

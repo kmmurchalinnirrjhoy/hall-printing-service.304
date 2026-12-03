@@ -9,9 +9,9 @@ let doneTimer = null;
 // লগইন ছাড়া: লগ ইন লিংকসহ, নাম লেখা বা ফাইল দেওয়া পর্যন্ত থাকে
 function showSuccess(loggedIn, accountCreated){
   const box = $('orderDone');
-  box.innerHTML = '<div>✓ Order submitted successfully!</div>' +
-    (loggedIn ? '' : '<div class="ok-link">To view your full statement, <a href="account#login">Log In</a></div>') +
-    (accountCreated ? '<div class="ok-note">Log in with your WhatsApp number and password <b>01234</b></div>' : '');
+  box.innerHTML = '<div>✓ অর্ডার সফলভাবে জমা হয়েছে!</div>' +
+    (loggedIn ? '' : '<div class="ok-link">সকল হিসাব দেখতে <a href="account#login">লগ ইন করুন</a></div>') +
+    (accountCreated ? '<div class="ok-note">WhatsApp নম্বর ও পাসওয়ার্ড 01234 দিয়ে লগ ইন করুন</div>' : '');
   box.classList.add('show');
   document.querySelector('.actions-row').classList.add('hidden');
   if (loggedIn) doneTimer = setTimeout(hideSuccess, DONE_TIME);

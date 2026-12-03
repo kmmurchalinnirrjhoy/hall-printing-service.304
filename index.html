@@ -1,11 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1e3d">
 <title>HallPrintingService</title>
-<script>(function(){try{var t=localStorage.getItem('hp_theme');if(t!=='light'&&t!=='dark')t='light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
@@ -13,42 +11,38 @@
 <link rel="stylesheet" href="css/menu.css">
 </head>
 <body class="has-menu">
-
-<header class="site-header">
-  <div class="header-inner">
-    <div style="display:flex;align-items:center;gap:10px;">
-      <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span></button>
-      <a class="brand" href="./">
-        <span class="brand-ic" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-        </span>
-        <span>Hall Printing <b>Service</b></span>
-      </a>
-    </div>
-    <div class="header-nav">
-      <nav class="nav-links" id="topNav"></nav>
-      <button type="button" class="theme-btn" data-theme-toggle aria-label="Toggle theme"><span class="th-ic">🌙</span><span class="th-txt">Dark</span></button>
-    </div>
-  </div>
-</header>
-
+<button class="menu-btn" id="menuBtn" aria-label="মেনু"><span></span></button>
 <div class="drawer-shade" id="drawerShade"></div>
 <nav class="drawer" id="drawer"></nav>
-
-<main class="page-main">
 <div class="wrap">
+
+  <div class="hero">
+    <img class="banner-img" style="height:80px; width:auto;" src="assets/images/logo.png" alt="Hall Printing Service">
+    <p>Fast • Reliable • Affordable Printing</p>
+    <div class="sub">Print your documents in just a few clicks.</div>
+  </div>
+
   <div class="layout">
   <div class="col-left">
 
+  <div class="card login-gate hidden" id="loginGate">
+    <div class="lg-title">অর্ডার দিতে আগে লগ ইন করুন</div>
+    <div class="lg-sub">অ্যাকাউন্ট না থাকলে সাইন আপ করুন, পাসওয়ার্ড শুরুতে <b>01234</b></div>
+    <div class="lg-btns">
+      <a class="lg-main" href="account#login">লগ ইন</a>
+      <a class="lg-alt" href="account#signup">সাইন আপ</a>
+    </div>
+  </div>
+
   <div class="order-grid" id="orderGrid">
 
-  <div class="card og-info scroll-box">
+  <div class="card og-info">
 
     <label for="custName">Customer Name</label>
-    <input type="text" id="custName" placeholder="Enter your name">
+    <input type="text" id="custName" placeholder="আপনার নাম লিখুন">
 
     <div id="phoneField">
-      <label for="custPhone" style="margin-top:10px;">WhatsApp Number (optional)</label>
+      <label for="custPhone" style="margin-top:14px;">WhatsApp নম্বর (না দিলেও চলবে)</label>
       <input type="tel" id="custPhone" autocomplete="tel" placeholder="01XXXXXXXXX">
     </div>
 
@@ -56,28 +50,22 @@
       <span class="ic">📄</span>
       <div class="t1">Click to upload files</div>
       <div class="t2">PDF &amp; Images (Max 10MB) A4 Size Only</div>
-      <div class="t3">Multiple files supported</div>
+      <div class="t3">একাধিক ফাইল সাপোর্টেড</div>
       <input type="file" id="fileInput" accept="application/pdf,image/*" multiple style="display:none">
     </div>
 
   </div>
 
   <div class="og-cover" id="coverBox">
-    <button type="button" class="cover-open" id="coverOpen">＋ Cover Page</button>
+    <button type="button" class="cover-open" id="coverOpen">＋ কভার পেজ</button>
     <div class="card cover-card">
-      <div class="cover-title">📘 Cover Page</div>
-      <div id="coverList" class="scroll-box"></div>
+      <div class="cover-title">📘 কভার পেজ</div>
+      <div id="coverList"></div>
       <button type="button" class="cover-add" id="coverAdd">Add more <b>+</b></button>
     </div>
   </div>
 
-  <div class="card files-box">
-    <div class="files-head">
-      <b>📄 Order List</b>
-      <span>Scroll inside box</span>
-    </div>
-    <div id="filesList" class="scroll-box"></div>
-  </div>
+  <div id="filesList"></div>
 
   <div class="card og-pay">
     <label for="amountPaid">Amount Paid (Amount Paying)</label>
@@ -86,52 +74,40 @@
     <div class="checkrow" id="collectLaterRow">
       <input type="checkbox" id="collectLater">
       <div>
-        <div class="ctext">Collect prints later</div>
-        <div class="csub">Submit the order now and pick up your prints later.</div>
+        <div class="ctext">প্রিন্ট এখনই সংগ্রহ করবো না</div>
+        <div class="csub">অর্ডার সাবমিট করছি, প্রিন্ট পরে এসে সংগ্রহ করবো।</div>
       </div>
     </div>
   </div>
 
   </div><!-- /order-grid -->
 
-  <div class="checkout-bar">
-    <div class="total-bar">
-      <span class="tk">Total Estimated Cost</span>
-      <span class="tv" id="rTotal">৳0.00</span>
-    </div>
-
-    <div class="checkout-right">
-      <div class="actions-row">
-        <button class="btn-clear" id="clearBtn">🗑 Clear</button>
-        <button class="btn-submit" id="submitBtn" disabled>Submit Order →</button>
-      </div>
-      <div class="status-box success order-done" id="orderDone" role="status"></div>
-      <div class="status-box" id="statusBox"></div>
-      <div class="submit-hint" id="submitHint">For printing, photocopy or scanning feel free to contact anytime.</div>
-    </div>
+  <div class="total-bar">
+    <span class="tk">Total Estimated Cost</span>
+    <span class="tv" id="rTotal">৳0.00</span>
   </div>
+
+  <div class="actions-row">
+    <button class="btn-clear" id="clearBtn">🗑 Clear</button>
+    <button class="btn-submit" id="submitBtn" disabled>Submit Order →</button>
+  </div>
+
+  <div class="status-box success order-done" id="orderDone" role="status"></div>
+
+  <div class="submit-hint" id="submitHint">For printing, photocopy or scanning feel free to contact anytime.</div>
+  <div class="status-box" id="statusBox"></div>
+
 
   </div><!-- /col-left -->
   </div><!-- /layout -->
-</div>
-</main>
 
-<footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffb238" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-      <span>Hall Printing <b>Service</b></span>
-    </div>
-    <div class="footer-tag">Together for a Better Campus</div>
-    <div class="footer-copy">© 2026 Hall Printing Service. All rights reserved.</div>
-  </div>
-</footer>
+  <footer>© 2026 Hall Printing Service. All Rights Reserved.</footer>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="js/config.js"></script>
 <script src="js/utils.js"></script>
-<script src="js/theme.js"></script>
 <script src="js/database.js"></script>
 <script src="js/session.js"></script>
 <script src="js/menu.js"></script>

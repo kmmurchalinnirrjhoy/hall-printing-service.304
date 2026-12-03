@@ -91,7 +91,11 @@ function applySession(){
   const s = getSession();
   custNameInput.readOnly = !!s;
   if (s) custNameInput.value = shortName(s.name, s.phone);
-  document.getElementById('phoneField').classList.toggle('hidden', !!s);
+  document.getElementById('phoneField').classList.toggle('hidden', true);
+  // লগ ইন ছাড়া অর্ডারের ফর্ম বন্ধ
+  document.getElementById('loginGate').classList.toggle('hidden', !!s);
+  orderGrid.classList.toggle('locked', !s);
+  orderGrid.inert = !s;
   recalcAll();
 }
 
@@ -152,9 +156,10 @@ submitBtn.addEventListener('click', async () => {
   if (submitBtn.disabled) return;
 
   const session = getSession();
+  if (!session){ applySession(); return; }
   const phoneText = session ? '' : custPhoneInput.value.trim();
   if (phoneText && !normPhone(phoneText)){
-    setStatus('error', 'Invalid WhatsApp number (use 01XXXXXXXXX). Please fix it or leave it blank.');
+    setStatus('error', 'WhatsApp নম্বর ঠিক নয় (01XXXXXXXXX)। ঠিক করুন বা ঘরটা ফাঁকা রাখুন।');
     return;
   }
 
@@ -172,7 +177,7 @@ submitBtn.addEventListener('click', async () => {
       console.error(err);
       orderGrid.inert = false;
       submitBtn.disabled = false;
-      setStatus('error', `Could not extract pages from "${e.file.name}". Leave the Pages field blank to send the whole file.`);
+      setStatus('error', `"${e.file.name}" থেকে পেজ আলাদা করা গেল না। Pages ঘর ফাঁকা রাখলে পুরো ফাইল যাবে।`);
       return;
     }
   }
@@ -213,11 +218,11 @@ submitBtn.addEventListener('click', async () => {
       submitBtn.textContent = 'Submit Order →';
       resetForm();
       showSuccess(!!session, result.accountCreated);
-    } else if (result.code === 'BAD_SESSION') {
+    } else if (result.code === 'BAD_SESSION' || result.code === 'LOGIN_REQUIRED') {
       clearSession(); custNameInput.value = '';
       applySession();
       submitBtn.textContent = 'Submit Order →';
-      setStatus('error', 'Your session expired. Please log in again to submit, or enter your name and submit.');
+      setStatus('error', 'লগইনের মেয়াদ শেষ। আবার লগ ইন করে সাবমিট করুন, অথবা নাম লিখে সাবমিট করুন।');
     } else {
       throw new Error(result.message || 'unknown error');
     }
