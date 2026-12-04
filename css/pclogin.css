@@ -4,7 +4,7 @@
 
 .pcbar, .pchero, .pcfoot, .pctitle, .pcor, .pcsignup, .pcrow, .eye, .ico, .pcarrow, .pc{display:none;}
 
-@media (min-width: 900px){
+@media (min-width: 99999px){
   body.pc-login{
     --ink:#0a1a3a; --ink2:#16295a; --sun:#ffc933; --sun2:#ffb81c; --soft:#e9effb; --edge:#cdd8ef; --mute:#5b6b92;
     padding:0; background:linear-gradient(180deg,#eef3fd 0%,#e4ecfb 100%); color:var(--ink);
@@ -132,14 +132,14 @@
 }
 
 /* খুব কম উচ্চতায় বাম পাশের সুবিধার তালিকা বাদ, যাতে সব এক পেজে থাকে */
-@media (min-width: 900px) and (max-height: 620px){
+@media (min-width: 99999px) and (max-height: 620px){
   .pchero ul, .pchero u{display:none;}
   .pc-login .pchero p{margin-top:10px;}
   .pctitle p{display:none;}
   .pc-login .pcrow{margin-top:8px;}
   .pcfoot em{font-size:17px;} .pcfoot .pcbrand{font-size:17px;}
 }
-@media (min-width: 900px) and (max-width: 1119px){
+@media (min-width: 99999px) and (max-width: 1119px){
   .pc-login .wrap{grid-template-columns:minmax(0,1fr) 400px; padding:20px;}
   .pc-login .pcbar{padding:0 20px;} .pcbrand{font-size:21px;}
   .pcbar nav a{padding:9px 11px; font-size:15px;}

@@ -98,5 +98,5 @@ function orderReady(){
 
 function updateSubmitState(ready, total){
   const hasName = custNameInput.value.trim().length > 0;
-  submitBtn.disabled = sending || !(ready && hasName && total > 0);
+  submitBtn.disabled = sending || !getSession() || !(ready && hasName && total > 0);
 }

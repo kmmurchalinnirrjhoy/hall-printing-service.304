@@ -7,7 +7,7 @@ let loadSeq = 0;
 const forgotNames = {};      // ফোন নম্বর → Sheet থেকে আনা নাম (ভুলে যাওয়া পাসওয়ার্ডের জন্য)
 
 // PC-র নতুন লগ ইন পেজে সব লেখা ইংরেজিতে
-const pcMedia = matchMedia('(min-width: 900px)');
+const pcMedia = matchMedia('(min-width: 99999px)')   // PC নতুন ডিজাইন এখন বন্ধ; চালু করতে 900px করুন (css/pclogin.css, css/pcadmin.css-ও);
 const EN = {
   'সঠিক ফোন নম্বর দিন (01XXXXXXXXX)': 'Enter a valid phone number (01XXXXXXXXX)',
   'পাসওয়ার্ড দিন': 'Enter your password',
