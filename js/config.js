@@ -8,6 +8,9 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxrxe1ZlFiYxKAM
 // ---- WhatsApp number (country code সহ, + ছাড়া) ----
 const WHATSAPP_NUMBER = "8801521794786";
 
+// ---- bKash Personal নম্বর (টাকা জমার জন্য) ----
+const BKASH_NUMBER = "01521794786";
+
 // ---- Facebook মেসেজ লিংক ----
 const FACEBOOK_URL = "https://www.facebook.com/messages/e2ee/t/9595486410564983";
 

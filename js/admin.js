@@ -33,7 +33,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(fals
 
 function showTab(name){
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.tab === name));
-  ['summary','pending','customers','passwords'].forEach(k => $('tab-' + k).classList.toggle('hidden', k !== name));
+  ['summary','pending','deposits','customers','passwords'].forEach(k => $('tab-' + k).classList.toggle('hidden', k !== name));
   setMenu(false);
   window.scrollTo(0, 0);
   if (name === 'passwords') loadAccounts();
@@ -48,6 +48,7 @@ function renderAll(){
   $('updTime').textContent = 'আপডেট: ' + D.updated;
   renderSummary();
   renderPending();
+  renderDeposits();
   renderCustomers();
 }
 
@@ -425,3 +426,37 @@ document.querySelectorAll('#custChips button').forEach(b => b.addEventListener('
   document.querySelectorAll('#custChips button').forEach(x => x.classList.toggle('active', x === b));
   if (D) renderCustomers();
 }));
+
+/* ---------- bKash জমার অনুরোধ ---------- */
+const depBusy = new Set();
+
+function renderDeposits(){
+  const list = D.deposits || [];
+  $('depBadge').textContent = list.length;
+  $('depBadge').classList.toggle('hidden', list.length === 0);
+  $('list-deposits').innerHTML = list.length ? list.map(d => `
+    <div class="pcard">
+      <div class="ph"><div class="pn">${esc(d.name)}</div><div class="pt">${esc(d.time)}</div></div>
+      <div class="pm"><b>${tk(d.amount)}</b><br>TrxID: <b>${esc(d.trx)}</b> • ${esc(d.phone)}</div>
+      <div class="pa">
+        <button class="btn-done" data-dep="${esc(d.id)}" data-ok="1"${depBusy.has(d.id) ? ' disabled' : ''}>ঠিক আছে ✓</button>
+        <button class="btn-open" data-dep="${esc(d.id)}" data-ok="0"${depBusy.has(d.id) ? ' disabled' : ''}>বাতিল</button>
+      </div>
+    </div>`).join('') : '<div class="empty">কোনো জমার অনুরোধ নেই</div>';
+}
+
+$('list-deposits').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-dep]');
+  if (!b) return;
+  const id = b.dataset.dep, ok = b.dataset.ok === '1';
+  const d = (D.deposits || []).find(x => x.id === id);
+  if (!d || depBusy.has(id)) return;
+  if (!confirm(ok ? `bKash অ্যাপে ${d.trx} (${tk(d.amount)}) মিলেছে? ${d.name}-এর হিসাবে জমা হবে।` : 'এই অনুরোধ বাতিল করবেন?')) return;
+  depBusy.add(id); renderDeposits();
+  try{
+    const r = await api({action: ok ? 'depositApprove' : 'depositReject', id});
+    if (r.status === 'ok'){ D = r.data; renderAll(); }
+    else alert(r.message || 'সমস্যা হয়েছে');
+  }catch(err){ alert('সংযোগে সমস্যা হয়েছে'); }
+  depBusy.delete(id); renderDeposits();
+});

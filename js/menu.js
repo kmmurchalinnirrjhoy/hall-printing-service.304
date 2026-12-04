@@ -24,10 +24,12 @@
       item('./', '🖨️', 'অর্ডার করুন') +
       (s
         ? item('account#account', '📒', 'আমার হিসাব') +
+          item('account#deposit', '💰', 'টাকা জমা (bKash)') +
           item('account#password', '🔑', 'পাসওয়ার্ড বদলান') +
           item('#', '↩️', 'লগ আউট', 'menuLogout')
         : item('account#signup', '📝', 'সাইন আপ') +
           item('account#login', '👤', 'লগ ইন')) +
+      (typeof installItemHTML === 'function' ? installItemHTML() : '') +
       '<hr><div class="drawer-label">যোগাযোগ</div>' +
       outside(`https://wa.me/${WHATSAPP_NUMBER}`, '💬', 'WhatsApp') +
       outside(FACEBOOK_URL, '✉️', 'Facebook মেসেজ') +
