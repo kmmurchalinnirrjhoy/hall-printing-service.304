@@ -334,13 +334,7 @@ function payFormHTML(c){
       শেষ প্রিন্ট: ${esc(l.time || '—')} • ${esc(l.type || '—')}<br>
       ওই row-তে বিল <b>${tk(l.bill)}</b> • আগে জমা <b>${tk(l.paid)}</b>
     </div>
-    <div class="seg">
-      <button data-m="add" class="${payMode === 'add' ? 'active' : ''}">টাকা যোগ করুন</button>
-      <button data-m="set" class="${payMode === 'set' ? 'active' : ''}">জমা এডিট করুন</button>
-    </div>
-    <input type="text" id="payInput" inputmode="decimal" autocomplete="off"
-      placeholder="${payMode === 'add' ? 'কত টাকা দিল' : 'মোট জমা কত হবে'}"
-      value="${payMode === 'set' ? l.paid : ''}">
+    <input type="text" id="payInput" inputmode="decimal" autocomplete="off" placeholder="কত টাকা দিল">
     <div class="pay-preview" id="payPreview"></div>
     <div class="pa">
       <button class="btn-open btn-cancel">বাতিল</button>
